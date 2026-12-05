@@ -1,0 +1,12 @@
+package-as: Snuggies
+enable-toc-creation: no
+
+ignore:
+  - .github
+  - .github/*
+  - .gitignore
+  - README.md
+  - CHANGELOG.md
+  - CURSEFORGE_ROLLOUT.md
+  - branding
+  - branding/*
