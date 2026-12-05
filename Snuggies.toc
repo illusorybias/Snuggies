@@ -2,7 +2,7 @@
 ## Title: |cff00aeffSnuggies|r |cfff5a623[WoW Forever - IllusoryBias]|r
 ## Notes: Campfire & Cozy Sleeping Bag invite manager, humorous refresh toasts, TOS-compliant toggle macros, and peer-synced Horde & Alliance Snuggies Leaderboards with visual stats graphs. Built exclusively for World of Warcraft: Forever (1.60.1 / Interface 16001). By IllusoryBias.
 ## Author: IllusoryBias
-## Version: 1.0.0-beta.2
+## Version: 1.0.0-beta.3
 ## SavedVariables: SnuggiesDB
 ## OptionalDeps: WOWEngine
 ## AddonCompartmentFunc: Snuggies_OnAddonCompartmentClick

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.3 (3-Stack Suppression & Group Invite / Suggest Mode)
+
+- Fixed hyphenated `"Well-Rested"` aura + Sleeping Bag spell ID matching (`ERR-035`) so the refresh toast never pops when you already have 3/3 stacks and bonus XP buff active.
+- Added Group + In-Bag mode switch (`FU-059`): when in a party and in a Cozy Sleeping Bag with open spots, switches the toast from `"Ask for Snuggies (/s)"` to Host Invite for leaders, and offers 1-click **Suggest Invite to Leader** (`SUGGEST` addon-comm + party/whisper fallback) for non-leaders.
+
 ## 1.0.0-beta.2 (Toast /s Protected-Action Fix — ERR-034)
 
 - Fixed `ADDON_ACTION_BLOCKED` error when clicking `"Ask for Snuggies (/s)"` or host `/s` shout buttons in the open world by upgrading all `/say` toast buttons and the Main Hub `Ask (/s)` button to `SecureActionButtonTemplate` with native `/say` `macrotext` and `InCombatLockdown()` guards (zero `/run`, zero `/script`, zero insecure open-world `SendChatMessage(..., "SAY")`).
