@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.2 (Toast /s Protected-Action Fix — ERR-034)
+
+- Fixed `ADDON_ACTION_BLOCKED` error when clicking `"Ask for Snuggies (/s)"` or host `/s` shout buttons in the open world by upgrading all `/say` toast buttons and the Main Hub `Ask (/s)` button to `SecureActionButtonTemplate` with native `/say` `macrotext` and `InCombatLockdown()` guards (zero `/run`, zero `/script`, zero insecure open-world `SendChatMessage(..., "SAY")`).
+- Routed `/snuggies ask` outdoors safely to the 1-click Secure toast button so typing `/snuggies ask` outside instances never throws a Blizzard protected-action popup.
+
 ## 1.0.0-beta.1 (Initial WoW: Forever 1.60.1 Beta Release)
 
 - Target: World of Warcraft: Forever (`1.60.1` / `Interface 16001`) exclusively (CurseForge Project `1854001`).
