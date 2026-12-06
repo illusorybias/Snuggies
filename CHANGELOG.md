@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1-beta.3 (3,000-Line 500-Per-Tier Joke Bank, 3-Tier Cozy Stack Sayings & Non-Leader Invite Suggest — FU-079 / FU-080)
+
+- **3,000-Line WoW: Forever (`1.60.1`) Joke Bank (`SnuggiesJokes.lua`, `FU-079`):** Moved joke pools into a dedicated, Lua 5.1-safe chunked data file (`100`-line helper chunks per pool, single-instance guarded via `_G.SnuggiesJokesLoaded`) containing **500 unique lines per pool (`3,000` total, zero duplicates, zero Retail/TBC/WotLK bleed)**:
+  - `CHEEKY_ASK_LINES` (`500` unique campfire / sleeping bag asks)
+  - `CHEEKY_THANK_LINES` (`500` unique cheeky invite thank-you lines)
+  - `CHEEKY_LEAVE_LINES` (`500` unique cheeky party-leave farewells)
+  - `RESTED_POINT1_LINES` (`500` unique sayings when gaining **Stack 1/3**)
+  - `RESTED_POINT2_LINES` (`500` unique sayings when gaining **Stack 2/3**)
+  - `RESTED_POINT3_LINES` (`500` unique sayings when hitting **Final Stack 3/3**)
+- **3-Tier Well-Rested / Cozy Stack Point Transitions (`0->1`, `1->2`, `2->3`):** Tracks live stack gains (guarded against false triggers on login) and pops a hardware-compliant 1-click **`SecureActionButtonTemplate`** **`Say Cozy Joke (X/3) (/s)`** toast outdoors (with live `(Sent #N)` rotation + `/p` or `Leave Party` secondary action, zero `ADDON_ACTION_BLOCKED` taint), or safe direct `/say` inside instances. Test any pool instantly via **`/snuggies joke [1|2|3|ask|thanks|leave]`**!
+- **Non-Leader Suggest Invite to Group Leader (`FU-080`):** Hard-guarded `InvitePlayerForSnuggies` so non-leaders NEVER call unauthorized `InviteUnit()`. Upgraded the non-leader toast to **`Ask Leader to Invite <Name>`** (sends friendly `/p` request naming the active leader + addon-comm `SUGGEST`) with a secondary **`Whisper Leader`** option, plus **`/snuggies suggest <PlayerName>`**.
+
 ## 1.0.1-beta.2 (100 Cheeky Invite-Thank `/say` Lines, Tent XP% Smart Buff-Ask & Cheeky Party-Leave Farewells — FU-070)
 
 - **100 Distinct Cheeky Invite-Thank `/say` Lines (`CHEEKY_THANK_LINES`):** Added 100 playful, non-repeating WoW: Forever / campfire / sleeping-bag / Towelie-vibe thank-you lines backed by a zero-allocation Fisher-Yates shuffle bag (`S:NextCheekyThankLine()`). Automatically pops a hardware-compliant 1-click **`Say Thanks (/s)`** (`SecureActionButtonTemplate`, zero `ADDON_ACTION_BLOCKED` taint) + **`Thanks in /p`** toast when joining a Snuggies party, plus `/snuggies thanks` (`ty`) and a Main Hub **Thanks** button.
