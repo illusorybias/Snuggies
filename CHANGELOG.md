@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.6 (Refresh Duration Timer, Cozy Sleeping Bag Cast/Cooldown Detection & Secure /s Hardening — ERR-034 / ERR-037 / ERR-038)
+
+- **Hardened Secure `/say` Toast & Hub Buttons (`ERR-034` / `ERR-037`):** Upgraded `SnuggiesToastSecureBtn` to `HookScript("PostClick")` with a 50ms post-release deferred hide alongside `RegisterForClicks("AnyDown", "AnyUp")`, `useOnKeyDown = false`, and `type1`/`macrotext1` attributes so native `/say` executes reliably regardless of `ActionButtonUseKeyDown`.
+- **Fixed Missing Refresh Toast on Expiring 3/3 Stacks without Bonus XP (`ERR-037`):** Added a lightweight 15-second periodic buff-duration ticker (so ticking below 60 minutes triggers even without a `UNIT_AURA` event), added WoW: Forever `Well-Rested` (`429959`) and tracking aura (`429960`) spell IDs, stopped requiring `Cozy Fire` or `Host Mode OFF` when 3/3 stacks have `< 60m` remaining with no Bonus XP buff, and included exact minutes remaining in the refresh toast body.
+- **Fixed Missing Host Invite Toast When Placing Cozy Sleeping Bag (`ERR-038`):** Fixed `UNIT_SPELLCAST_SUCCEEDED` spell detection to match `Unroll Bag` (`429961`), `429958`, dynamic `C_Item.GetItemSpell(211527)` resolution, AND added a debounced `BAG_UPDATE_COOLDOWN` Item `211527` fallback; added `ShowHostInviteToast(true)` so placing a Cozy Sleeping Bag immediately pops the 1-click `/say` Host Invite toast (whether solo or party leader, even when a tent or 3/3 buff is active).
+- **Enhanced `/snuggies status`:** Now prints addon version (`v1.0.0-beta.6`), `InBag`, and `BonusXP` status for fast live QA verification.
+
 ## 1.0.0-beta.5 (Toast /say KeyDown Fix — ERR-037)
 
 - Fixed silent no-op on toast `/s` buttons and Main Hub `Ask (/s)` button when `ActionButtonUseKeyDown` is enabled (`ERR-037`): added `RegisterForClicks("AnyDown", "AnyUp")`, `useOnKeyDown = false`, `type1`/`macrotext1`, and release-only `PostClick` hide so `/say` always fires cleanly on click.
