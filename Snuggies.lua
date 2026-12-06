@@ -713,7 +713,16 @@ function S:EnsureDB()
     end
 
     if type(root.toastPos) ~= "table" then
-        root.toastPos = { point = "TOP", x = 0, y = -135 }
+        root.toastPos = { point = "TOP", x = 0, y = -245 }
+    elseif not root.toastPosCustom
+        and (root.toastPos.point == "TOP" or root.toastPos.point == nil)
+        and (root.toastPos.x == 0 or root.toastPos.x == nil)
+        and root.toastPos.y == -135
+    then
+        -- Migrate legacy default TOP, 0, -135 (which overlapped WOWEngine Sleeping Bag Tracker) to TOP, 0, -245
+        root.toastPos.point = "TOP"
+        root.toastPos.x = 0
+        root.toastPos.y = -245
     end
 
     self.db = root
@@ -1493,13 +1502,36 @@ end
 -- Humorous Toast Frame (Hardware-Click Compliant /s & Actions)
 -- ============================================================
 
+function S:PositionToastFrame(f)
+    if not f or (InCombatLockdown and InCombatLockdown()) then return end
+    local db = self:EnsureDB()
+    f:ClearAllPoints()
+    if not db.toastPosCustom then
+        local sb = _G.WOWEngineSleepingBagFrame
+            or (self.wowEngineNS and self.wowEngineNS.WaveTracker and self.wowEngineNS.WaveTracker.sleepingBagFrame)
+        if sb and sb.IsShown and sb:IsShown() then
+            local sbBottom = sb.GetBottom and sb:GetBottom()
+            if sbBottom and sbBottom < 130 then
+                f:SetPoint("BOTTOM", sb, "TOP", 0, 12)
+            else
+                f:SetPoint("TOP", sb, "BOTTOM", 0, -12)
+            end
+            return
+        end
+        f:SetPoint(db.toastPos.point or "TOP", UIParent, db.toastPos.point or "TOP", db.toastPos.x or 0, db.toastPos.y or -245)
+        return
+    end
+    f:SetPoint(db.toastPos.point or "TOP", UIParent, db.toastPos.point or "TOP", db.toastPos.x or 0, db.toastPos.y or -245)
+end
+
 function S:EnsureToastFrame()
     if self.toastFrame then return self.toastFrame end
     local db = self:EnsureDB()
     local f = CreateFrame("Frame", "SnuggiesToastFrame", UIParent, "BackdropTemplate")
     f:SetSize(380, 108)
-    f:SetPoint(db.toastPos.point or "TOP", UIParent, db.toastPos.point or "TOP", db.toastPos.x or 0, db.toastPos.y or -135)
     f:SetFrameStrata("DIALOG")
+    f:SetFrameLevel(80)
+    if f.SetToplevel then f:SetToplevel(true) end
     f:SetClampedToScreen(true)
     f:SetMovable(true)
     f:EnableMouse(true)
@@ -1510,8 +1542,10 @@ function S:EnsureToastFrame()
         local p, _, _, x, y = selfFrame:GetPoint(1)
         db.toastPos.point = p or "TOP"
         db.toastPos.x = math.floor((x or 0) + 0.5)
-        db.toastPos.y = math.floor((y or -135) + 0.5)
+        db.toastPos.y = math.floor((y or -245) + 0.5)
+        db.toastPosCustom = true
     end)
+    self:PositionToastFrame(f)
 
     self:ApplyBackdrop(f, "window")
 
@@ -1615,6 +1649,10 @@ function S:ShowToast(titleText, bodyText, primaryLabel, primaryAction, secondary
     if InCombatLockdown and InCombatLockdown() then return end
     local f = self:EnsureToastFrame()
     self:ApplyBackdrop(f, "window")
+    f:SetFrameStrata("DIALOG")
+    f:SetFrameLevel(80)
+    self:PositionToastFrame(f)
+    if f.Raise then f:Raise() end
     f._baseTitle = titleText or "|cfff5a623Snuggies Alert|r"
     f._sayClicks = 0
     if type(toastOpts) == "table" then
