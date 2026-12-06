@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-beta.7 (Robust Cuddle / Sleeping Bag / Tent Buff Language Classifier — FU-061)
+
+- **Robust Natural-Language Request Classifier (`FU-061`):** Replaced narrow keyword matching with a full normalized intent + topic classifier (`ClassifySnuggiesChat`) across `/say`, `/yell`, and `/whisper` (plus case-insensitive self-filtering):
+  - **Tier 1 (Direct Snuggies & Cuddle Keywords):** Matches `snuggies`, `snuggie`, `snuggy`, `snuggs`, `snug`/`snugs`, `snuggle*`, `cuddle*`, `spoon`/`spooning`, `blanket`, `nap time`/`naptime`, `slumber`, and elongated repeats (`cuuuddlesss`, `snugggiesss`).
+  - **Tier 2 (Sleeping Bag / Tent / Camp / Rested Buff Topics + Intent):** Matches `sleeping bag`, `sleep bag`, `cozy bag`, `cozy fire`, `campfire`, `tent`, `xp buff`/`exp buff`, `well-rested`/`rested`, `bag/camp/tent/buff inv`, `stacks`, and `refresh` when paired with invite/join intent, `?`, or short standalone asks (<= 4 words), plus short whisper asks (`inv`, `bag?`, `buff?`, `cuddle`).
+  - **Smart False-Positive Exclusions:** Automatically ignores host/offering announcements (`join me`, `bag down`, `free snuggies`, `hosting`), trade/dungeon LFG spam (`WTB`/`WTS`/`LFM`, `LF tank/heal/dps`, classic dungeon/raid tags), post-buff exits (`thanks`, `thx`, `ty`, `3/3`, `leaving`, `full`), and casual compliments (`nice tent`).
+- **Auto-Invite All Requests Default + Strict Toggle:** Defaults `autoInviteAllRequests = true` so cuddle, sleeping bag, tent, and rested buff seekers are invited automatically in Host Mode (and surfaced for Leader Invite / Non-Leader Suggest Invite in groups), with a Settings checkbox to opt into strict `"snuggies"`-only redirect teasing.
+- **New `/snuggies testphrase <message>` Command:** 100% pure-Lua live tester prints the exact `/s` and `/w` classifier verdict (`INVITE`, `REDIRECT`, or `IGNORE` + matched tier/reason) right in chat.
+
 ## 1.0.0-beta.6 (Refresh Duration Timer, Cozy Sleeping Bag Cast/Cooldown Detection & Secure /s Hardening — ERR-034 / ERR-037 / ERR-038)
 
 - **Hardened Secure `/say` Toast & Hub Buttons (`ERR-034` / `ERR-037`):** Upgraded `SnuggiesToastSecureBtn` to `HookScript("PostClick")` with a 50ms post-release deferred hide alongside `RegisterForClicks("AnyDown", "AnyUp")`, `useOnKeyDown = false`, and `type1`/`macrotext1` attributes so native `/say` executes reliably regardless of `ActionButtonUseKeyDown`.
