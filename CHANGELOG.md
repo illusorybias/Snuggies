@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1-beta.1 (100 WoW: Forever Humorous Asks, O(1) Dictionary/Thesaurus Matcher & Performance Pass — FU-068 / FU-069)
+
+- **100 Unique WoW: Forever–Themed Humorous `/say` Ask Lines (`FU-069`):** Added `HUMOROUS_ASK_LINES` (100 distinct Azeroth/Forever 1.60.1 lore jokes — Barrens chat, Mankrik's wife, Kobolds, Murlocs, Hogger, Defias Pillagers, Stitches, Crossroads, Molten Core warmth, Onyxia wipes, Zephras Isle, Thoradin's Wall, and more) powered by a non-repeating Fisher-Yates shuffle bag (`S:NextHumorousAskLine()`). Every click on the persistent toast **Ask for Snuggies (/s)** button (or Hub **Ask (/s)** button) rotates cleanly out of combat to a fresh line while keeping the toast open with `(Sent #N)` feedback. Includes a Settings toggle (`useHumorousAskLines`, default ON) to switch between the 100 rotating lines and classic `"Snuggies invite please!"`.
+- **O(1) Dictionary & Thesaurus Host Request Processor (`FU-068` / `FU-069`):** Upgraded `ClassifySnuggiesChat` to a single-pass, zero-table-allocation O(1) token/bigram/trigram hash-set engine covering all 100 humorous ask lines plus rich Tier 1 sleep/cuddle/blanket/slumber synonyms and Tier 2 campfire/tent/rested/warmth topics + request intent, while keeping rock-solid false-positive exclusions for host shouts, dungeon/raid LFG, trade spam, and post-buff thank-yous.
+- **Full Lua Performance Optimization Pass (`FU-068`):**
+  - Localized hot Lua stdlib & WoW API globals (`pairs`, `ipairs`, `str_lower`, `str_find`, `str_gmatch`, `str_gsub`, `math_*`, `time`, `GetTime`, `InCombatLockdown`, etc.).
+  - Added O(1) early-exit at the top of `HandleChatMessage` (skips all string work when neither Host Mode nor Group Suggest mode is active).
+  - Debounced player `UNIT_AURA` bursts by `0.25s`, cached backdrop spec tables in `ApplyBackdrop` to eliminate redundant table allocations/repaints, hoisted aura lookup functions outside the `ScanUnitBuffs` loop, and skipped rebuilding Leaderboard/Graph rows when `mainFrame` is hidden.
+
 ## 1.0.0 (Full Release — WoW: Forever 1.60.1)
 
 Welcome to the official **v1.0.0 Full Release** of **Snuggies** by IllusoryBias, built exclusively for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)**!
