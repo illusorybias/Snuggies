@@ -8,5 +8,7 @@ ignore:
   - README.md
   - CHANGELOG.md
   - CURSEFORGE_ROLLOUT.md
+  - LAUNCH_READY.md
+  - LAUNCH_COPY.md
   - branding
   - branding/*
