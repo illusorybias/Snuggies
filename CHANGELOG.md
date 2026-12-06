@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.8 (Persistent Toast After /s Click & Smart Auto-Hide — FU-062)
+
+- **Keep Snuggies Toast Open After Clicking `/s` (`FU-062`):** Removed the 50ms auto-hide from `SnuggiesToastSecureBtn`'s `PostClick` hook so the toast stays open after clicking **Ask for Snuggies (/s)** or Host **Invite for Snuggies (/s)** — players can re-click anytime if nobody invited them yet, with subtle non-intrusive `(Sent #N)` title feedback on each release click (100% combat-safe & Blizzard TOS-compliant).
+- **Smart Auto-Hide Only When No Longer Needed:** The Ask/Refresh toast now auto-dismisses cleanly when you receive your full buff (`isFullyCovered`), enter a Cozy Sleeping Bag (solo or in party), join a party (`GROUP_ROSTER_UPDATE`), or click `X` / `Snooze 15m` / `Dismiss`; the Host Invite toast live-updates its `(N/5)` party count and auto-dismisses cleanly when the party hits `5/5` full.
+
 ## 1.0.0-beta.7 (Robust Cuddle / Sleeping Bag / Tent Buff Language Classifier — FU-061)
 
 - **Robust Natural-Language Request Classifier (`FU-061`):** Replaced narrow keyword matching with a full normalized intent + topic classifier (`ClassifySnuggiesChat`) across `/say`, `/yell`, and `/whisper` (plus case-insensitive self-filtering):
