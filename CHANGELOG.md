@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0 (Full Release — WoW: Forever 1.60.1)
+
+Welcome to the official **v1.0.0 Full Release** of **Snuggies** by IllusoryBias, built exclusively for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)**!
+
+### Highlights
+- **Smart Campfire, Cozy Sleeping Bag & 60-Minute Refresh Detection:** Tracks `Cozy Fire`, Camp Tents, Cozy Sleeping Bag (`211527`) `Well-Rested` stacks (`0–3`, spell `429959`), active sleeping bag tracking (`429960`), and Bonus XP buffs on a lightweight 15-second duration ticker. Stays silent when covered (`3/3` stacks + Bonus XP buff or `>= 60m` remaining), and alerts you automatically when `3/3` stacks drop below `60` minutes without Bonus XP (or when `< 3` stacks at camp).
+- **Multi-Click Persistent Toasts (`SecureActionButtonTemplate`):** Movable, dual-themed toasts with hardware-compliant 1-click `/say` buttons (`RegisterForClicks("AnyDown", "AnyUp")`, `useOnKeyDown = false`) that stay open with subtle `(Sent #N)` title feedback so you can re-click anytime, plus `X` close, 15-minute Snooze, and smart auto-hide once buffed, inside a bag, joined a party, or party hits `5/5`.
+- **Automatic Cozy Sleeping Bag Placement Detection:** Detects `Unroll Bag` (`429961`), dynamic `C_Item.GetItemSpell(211527)`, and Item `211527` cooldown start to auto-arm 5-minute Host Mode and immediately pop the Host Invite toast (solo or party leader, even when a tent or 3/3 buff is active).
+- **Robust Natural-Language Auto-Invite Classifier (`/snuggies testphrase`):** Understands `snuggies`, `cuddle*`, `snuggle*`, `spoon*`, `blanket`, `nap time`, `slumber`, `sleeping bag`, `cozy fire`, `tent`, `xp buff`, `well-rested`, and short whisper asks (`inv`, `bag?`, `buff?`) while filtering out host announcements, trade/dungeon LFG spam, and polite exits (`thanks`, `3/3`, `leaving`). Includes an optional strict `"snuggies"`-only playful redirect mode and live `/snuggies testphrase <message>` tester.
+- **Party Leader Host, Non-Leader Suggest Invite & 3/3 Turnover Prompt:** Automatically invites campers with jitter + multi-host `CLAIM` deduplication and welcome whispers; offers 1-click **Suggest Invite to Leader** (`SUGGEST` addon-comm + party/whisper) for non-leaders and a friendly **Leave Party** turnover toast when guests hit `3/3` stacks.
+- **Peer-Synced Horde & Alliance Leaderboards + Visual Stats Graph:** Tracks Horde Leaders, Alliance Leaders, Combined rankings, faction crowns, and a pure-Lua 2-hour activity bar chart via `C_ChatInfo.SendAddonMessage` (`PARTY`/`RAID`/`GUILD`/optional `SnuggiesNet`) with **IllusoryBias Navy & Gold** and **Standard WoW** dual themes.
+- **100% Free, Blizzard TOS-Compliant & Zero-Conflict WOWEngine Integration:** Native slash commands only (`/snuggies`, `/snug`, `/snuggies toggle`, `/snuggies ask`, `/snuggies down`, `/snuggies status`, `/snuggies testphrase`, `/snuggies theme`, `/snuggies demo`), zero `/run` or `/script` macros, zero runtime HTTP, and automatic single-instance sharing (`_G.SnuggiesLoaded`) alongside `WOWEngine`.
+
 ## 1.0.0-beta.8 (Persistent Toast After /s Click & Smart Auto-Hide — FU-062)
 
 - **Keep Snuggies Toast Open After Clicking `/s` (`FU-062`):** Removed the 50ms auto-hide from `SnuggiesToastSecureBtn`'s `PostClick` hook so the toast stays open after clicking **Ask for Snuggies (/s)** or Host **Invite for Snuggies (/s)** — players can re-click anytime if nobody invited them yet, with subtle non-intrusive `(Sent #N)` title feedback on each release click (100% combat-safe & Blizzard TOS-compliant).
