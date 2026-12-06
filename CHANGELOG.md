@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.5 (Toast /say KeyDown Fix — ERR-037)
+
+- Fixed silent no-op on toast `/s` buttons and Main Hub `Ask (/s)` button when `ActionButtonUseKeyDown` is enabled (`ERR-037`): added `RegisterForClicks("AnyDown", "AnyUp")`, `useOnKeyDown = false`, `type1`/`macrotext1`, and release-only `PostClick` hide so `/say` always fires cleanly on click.
+
 ## 1.0.0-beta.4 (60-Minute No-Bonus-XP Refresh Rule)
 
 - Refined refresh toast threshold (`settingsRev = 2`, default `60` minutes): stays silent when 3/3 `Well-Rested` + Bonus XP buff is active (or `>= 60m` remaining), and pops a refresh toast when no Bonus XP buff is present and 3/3 stacks have `< 60` minutes left (or when stacks `< 3`).
