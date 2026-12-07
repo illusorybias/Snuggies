@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.1 (Full Stable Release — WoW: Forever 1.60.1 / Interface 16001)
+
+Welcome to **Snuggies `v1.0.1` Stable** by **IllusoryBias**, built exclusively for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)**! This release promotes all verified `1.0.1-beta.1` through `1.0.1-beta.5` upgrades into one rock-solid, 100% Blizzard TOS-compliant full release:
+
+- **3,000-Line WoW: Forever (`1.60.1`) Joke Bank (`SnuggiesJokes.lua`, `FU-079`):** Dedicated, Lua 5.1-safe chunked joke bank (`6 pools × 500 unique lines`, zero duplicates, zero Retail/TBC/WotLK bleed, non-repeating Fisher-Yates shuffle bags):
+  - `500` Humorous Campfire / Sleeping Bag `/say` Ask Lines
+  - `500` Cheeky Invite Thank-You `/say` Lines (`Say Thanks (/s)` toast on joining a Snuggies party + `Thanks in /p` + `/snuggies thanks`)
+  - `500` Cheeky Party-Leave Farewell Lines (zero-taint `SecureActionButtonTemplate` `Wave Bye & Leave (/s)` + post-leave goodbye toast + `/snuggies leave`)
+  - **3-Tier Well-Rested / Cozy Stack Point Sayings (`1,500` lines):** `500` lines for **Stack 1/3**, `500` for **Stack 2/3**, and `500` for **Final Stack 3/3** — test any tier instantly via `/snuggies joke [1|2|3|ask|thanks|leave]`!
+- **Default `"Host a Snuggie!"` Prompt When Cozy Sleeping Bag Is Ready (`FU-083`):** Automatically checks verified Cozy Sleeping Bag (`211527`) ownership & cooldown — defaults the refresh toast to 1-click hardware-safe **`Host a Snuggie!`** (`/use item:211527` + auto-arms 5m Host Mode) with **`Ask Instead (/s)`** secondary, and shows `(Bag CD: Xm)` when cooling down.
+- **Improved Host Shout & Whisper Auto-Invite:** Host `/say` shouts now announce **`"Join me for some snuggies -- whisper for invite!"`**, paired with hardened `CHAT_MSG_WHISPER` auto-invite matching (`inv`, `invite`, `snuggie`, `snuggies`, `bag`, `camp`, `tent`, etc.) and an upgraded O(1) dictionary/thesaurus request classifier + performance pass (`FU-068` / `FU-069`).
+- **Tent XP% Buff Tracking & Smart Missing-Buff Ask (`FU-070`):** Safe aura-name + scan-tooltip detection (zero unverified spell IDs) tracks **Campfire**, **Sleeping Bag (`X/3`)**, and **Tent (`+X% XP`)** in the Hub status strip, `/snuggies status`, and `/snuggies buffs` — automatically appending detected buffs and asking for missing buffs based on open party slots (e.g., `"anyone got a tent?"`).
+- **Non-Leader Suggest Invite to Group Leader (`FU-080`):** Hard-guarded against unauthorized `InviteUnit()` calls — non-leaders get a 1-click **`Ask Leader to Invite <Name>`** (`/p` + addon-comm `SUGGEST`) and **`Whisper Leader`** toast, plus `/snuggies suggest <PlayerName>`.
+- **Live QA Hardening & P0 Res-Popup Safety (`ERR-045` / `ERR-048` / `ERR-049`):**
+  - Immediately hides and suppresses Ask/Refresh toasts on joining a group (`GROUP_ROSTER_UPDATE`), resting (`IsResting()` / `PLAYER_UPDATE_RESTING`), entering a sleeping bag, or gaining stacks.
+  - Strictly gates Cozy Stack 1/2/3 celebrations on verified present buff + active resting/camp + single-step increment (`0->1`, `1->2`, `2->3`) + fresh/refreshed duration (never fires on low timers or reload/zoning flicker).
+  - Smart-docks `SnuggiesToastFrame` cleanly below `WOWEngineSleepingBagFrame` (default `TOP, 0, -245`) on `HIGH` strata level `30` (strictly below Blizzard's `DIALOG` `StaticPopup1` Resurrection/Release Spirit popup) and auto-hides on `UnitIsDeadOrGhost("player")` / `PLAYER_DEAD`.
+
 ## 1.0.1-beta.5 (Default "Host a Snuggie!" Refresh Prompt When Sleeping Bag Is Ready — FU-083)
 
 - **Smart "Host a Snuggie!" Default Refresh Prompt (`FU-083`):** Added `S:IsSleepingBagReadyToHost()` to check verified **Cozy Sleeping Bag** (`itemID = 211527`) bag ownership (`GetItemCount(211527, false) > 0`) and cooldown (`C_Container.GetItemCooldown` / `GetItemCooldown`).
