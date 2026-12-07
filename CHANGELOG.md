@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1-beta.4 (Post-Invite Refresh Auto-Hide, Resting+Buff Gate on Cozy Stack Sayings & P0 Res-Popup Safety)
+
+- **Post-Invite & Resting Refresh Toast Auto-Hide:** Immediately hides and suppresses `"Ask for Snuggies (/s)"` refresh toasts (`S:HideRefreshToast()`) the moment you join a party (`GROUP_ROSTER_UPDATE`), start resting (`PLAYER_UPDATE_RESTING` / `IsResting()`), enter a sleeping bag, or gain a stack — never re-popping an invite-request toast while you are already grouped!
+- **Strict Resting + Present-Buff Gate on Cozy Stack 1/2/3 Sayings:** Cozy Stack point celebrations (`0->1`, `1->2`, `2->3`) now require ALL of: (1) a verified present Cozy/Sleeping Bag buff on `"player"`, (2) active resting or camp proximity (`inBag`, `hasCampfire`, or `IsResting()`), (3) a strict single-step stack increment (`prevStacks + 1` — eliminating bogus `0->3` triggers on reload/zoning/aura flicker via `PLAYER_ENTERING_WORLD` baseline reset), and (4) fresh/refreshed buff duration (`>= 60m` or `expirationTime` jumping forward `> 30s` — never firing when a timer gets low with no refresh occurring!).
+- **P0 Res-Popup Safety Guard:** Lowered `SnuggiesToastFrame` strata to `HIGH` (level `30`, removing `SetToplevel`/`Raise` over `DIALOG`) so it floats cleanly above `MEDIUM` trackers (`WOWEngineSleepingBagFrame`) while staying strictly below Blizzard's `DIALOG` `StaticPopup1` Resurrection/Release Spirit popup; added `UnitIsDeadOrGhost("player")` checks to `IsAutoPaused()`, `ShowToast()`, `EvaluatePlayerBuffs()`, and `PLAYER_DEAD` to auto-hide any Snuggies toast on death.
+
 ## 1.0.1-beta.3 (3,000-Line 500-Per-Tier Joke Bank, 3-Tier Cozy Stack Sayings & Non-Leader Invite Suggest — FU-079 / FU-080)
 
 - **3,000-Line WoW: Forever (`1.60.1`) Joke Bank (`SnuggiesJokes.lua`, `FU-079`):** Moved joke pools into a dedicated, Lua 5.1-safe chunked data file (`100`-line helper chunks per pool, single-instance guarded via `_G.SnuggiesJokesLoaded`) containing **500 unique lines per pool (`3,000` total, zero duplicates, zero Retail/TBC/WotLK bleed)**:
