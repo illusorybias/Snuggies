@@ -1671,7 +1671,7 @@ function S:ShowHostInviteToast(forceShow)
         "|cff00ff00Cozy Sleeping Bag Down! (" .. partySize .. "/5)|r",
         bodyMsg,
         "Invite for Snuggies (/s)",
-        "/say Join me for some snuggies!!!",
+        "/say Join me for some snuggies -- whisper for invite!",
         db.settings.hostEnabled and "Dismiss" or "Host Mode ON",
         function()
             if not db.settings.hostEnabled then
@@ -2075,8 +2075,8 @@ local CASUAL_COMMENT_WORD_SET = MakeWordSet({
 })
 
 local WHISPER_SHORT_WORD_SET = MakeWordSet({
-    "inv", "invite", "bag", "buff", "cuddle", "cuddles", "snug", "snuggies",
-    "snuggle", "tent", "camp", "rested", "cozy", "xp", "refresh", "join", "spot", "room",
+    "inv", "invite", "bag", "buff", "cuddle", "cuddles", "snug", "snuggie", "snuggies", "snuggy",
+    "snuggle", "tent", "camp", "rested", "cozy", "xp", "refresh", "join", "spot", "room", "me",
 })
 
 -- Single-pass zero-table-allocation O(1) token classifier
@@ -2278,8 +2278,8 @@ function S:InvitePlayerForSnuggies(senderFull, senderShort, manualClick)
         self:ShowToast(
             "|cff00ff00Snuggies Invite Sent!|r",
             "Invited " .. senderShort .. " and whispered welcome. Click below to shout it in /s too!",
-            "Say 'Join me for some snuggies!!!'",
-            "/say Join me for some snuggies!!!",
+            "Shout 'Join me for snuggies!' (/s)",
+            "/say Join me for some snuggies -- whisper for invite!",
             "Dismiss",
             function() end
         )
