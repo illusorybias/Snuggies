@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1-beta.5 (Default "Host a Snuggie!" Refresh Prompt When Sleeping Bag Is Ready — FU-083)
+
+- **Smart "Host a Snuggie!" Default Refresh Prompt (`FU-083`):** Added `S:IsSleepingBagReadyToHost()` to check verified **Cozy Sleeping Bag** (`itemID = 211527`) bag ownership (`GetItemCount(211527, false) > 0`) and cooldown (`C_Container.GetItemCooldown` / `GetItemCooldown`).
+  - When your Cozy Sleeping Bag is owned and off cooldown, the refresh toast defaults to **`Host a Snuggie!`** (`SecureActionButtonTemplate` native `/use item:211527` — 100% hardware-safe, zero `/run` or `/script`, zero `ADDON_ACTION_BLOCKED` taint — automatically arming 5-minute Host Mode in `PostClick`), with a secondary **`Ask Instead (/s)`** button if you want to save your cooldown.
+  - When you don't own the bag or it's on cooldown, the toast defaults to **`Ask for Snuggies (/s)`** and cleanly displays **`(Bag CD: Xm)`** in the subtitle when cooling down.
+  - Added `/snuggies demo host` and `/snuggies demo ask` previews alongside `/snuggies demo` (which reflects your live bag readiness).
+
 ## 1.0.1-beta.4 (Post-Invite Refresh Auto-Hide, Resting+Buff Gate on Cozy Stack Sayings & P0 Res-Popup Safety)
 
 - **Post-Invite & Resting Refresh Toast Auto-Hide:** Immediately hides and suppresses `"Ask for Snuggies (/s)"` refresh toasts (`S:HideRefreshToast()`) the moment you join a party (`GROUP_ROSTER_UPDATE`), start resting (`PLAYER_UPDATE_RESTING` / `IsResting()`), enter a sleeping bag, or gain a stack — never re-popping an invite-request toast while you are already grouped!
