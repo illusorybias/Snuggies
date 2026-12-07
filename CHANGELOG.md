@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2-beta.1 (Camp Party PvP Flag Mismatch Warning & Non-Leader Bag-Owner Leave Guard — FU-084)
+
+- **Camp Party PvP Flag Mismatch Warning (`FU-084` Part 1):** Added lightweight, debounced (180s per mismatch signature) `S:CheckCampPvPMismatch()` checking `GetPVPDesired()` (manual PvP toggle forced Enabled) and `UnitIsPVP("player") ~= UnitIsPVP("party1..4")` across Horde & Alliance parties during `EvaluatePlayerBuffs()`, `GROUP_ROSTER_UPDATE`, `UNIT_FACTION`, and `ArmBagDown()`. Strictly advisory (never calls `SetPVP()` automatically): warns players to set Player vs. Player back to `Disabled` (the default setting — even on PvP servers!) via portrait right-click or `/pvp` so everyone can share the Cozy Sleeping Bag. Added Settings toggle `pvpMismatchWarning` (default ON), Hub status strip indicator, and `/snuggies pvp` quick status command.
+- **Non-Leader Bag-Owner Leave Guard (`FU-084` Part 2):** Updated `ShowRestedStackJokeToast` and `EvaluatePlayerBuffs` to check `time() > (self.bagDownUntil or 0)` alongside `not UnitIsGroupLeader("player")` so a non-leader who placed their own Cozy Sleeping Bag is never prompted with `"Leave Party"` before guests finish resting.
+
 ## 1.0.1 (Full Stable Release — WoW: Forever 1.60.1 / Interface 16001)
 
 Welcome to **Snuggies `v1.0.1` Stable** by **IllusoryBias**, built exclusively for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)**! This release promotes all verified `1.0.1-beta.1` through `1.0.1-beta.5` upgrades into one rock-solid, 100% Blizzard TOS-compliant full release:
