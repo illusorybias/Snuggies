@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2-beta.3 (2026-12-07 — Host Wrap-Up / Goodbye Joke Pool & Reliable Host Detection)
+
+- **Dedicated 500-Line Host Wrap-Up / Goodbye Joke Pool (`HOST_LEAVE_LINES` in `SnuggiesJokes.lua`):** Expanded the Lua 5.1-safe WoW: Forever joke bank to **3,500 unique lines** (`7 pools × 500`, zero duplicates, Horde & Alliance identical) with 500 host-perspective wrap-up jokes (zero guest `"thanks for the invite"` phrasing!) playfully telling campers the host is fully toasted / wrapping up camp and to finish their 3/3 Cozy stacks and head out whenever cozy.
+- **Reliable Session Host Detection (`S.hostedCurrentGroup` + `S:IsCurrentGroupHost()`):** Marks the player as Host whenever placing a Cozy Sleeping Bag, arming Host Mode (`ArmBagDown`), inviting a camper, or leading a Snuggies group — resetting only after leaving the group (and capturing `wasHost` before reset!). A host is never mistaken for a guest even after `bagDownUntil` expires.
+- **Host-Aware Stack 3/3, Leave & Farewell Flows (`Snuggies.lua`):**
+  - Hosts hitting Stack 3/3 in a party get a **`Host Wrap-Up (/p)`** button (never prompting the host to abandon guests or thanking guests for an invite!).
+  - Host leave/farewell toasts use **`HOST_LEAVE_LINES`** with **`Host Wrap-Up Joke (/s)`** / **`Host Wrap-Up (/p)`** (preserving `FU-084` protection so hosts aren't auto-left while their sleeping bag is still actively down).
+  - Guest thank-you & leave flows remain 100% intact for non-host guests. Preview host wrap-up lines anytime with `/snuggies joke hostleave`!
+
 ## 1.0.2-beta.2 (2026-12-07 — Zero-Bleed Window & Toast Z-Order Fix — ERR-050)
 
 - **Zero-Bleed Window & Close-Button (`X`) Z-Order Fix (`ERR-050`):**
