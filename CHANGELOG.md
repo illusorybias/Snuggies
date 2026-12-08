@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 (2026-12-09 — Dec 9 WoW: Forever Raid Launch)
+
+*Staged locally on `release/dec9-raid-patch` — held unpushed/untagged until Dec 9 patch day!*
+
+- **Dec 9 WoW: Forever Raid Launch Readiness (`Interface 16001`):** Prepared `v1.0.3` patch-day baseline for any Dec 9 raid-day polish and 100% SHA-256 byte-identical companion mirror into `WOWEngine v1.60.24`.
+
 ## 1.0.2 (2026-12-07 — Full Stable Release — WoW: Forever 1.60.1 / Interface 16001)
 
 Promotes all verified `1.0.2-beta.1` through `1.0.2-beta.3` enhancements and live QA fixes into **Snuggies `v1.0.2` Full Stable** (100% Blizzard TOS-compliant, Horde & Alliance identical, zero `/run` or `/script`, 100% byte-identical `WOWEngine` sync):
