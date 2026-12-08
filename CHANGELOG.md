@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.2 (2026-12-07 — Full Stable Release — WoW: Forever 1.60.1 / Interface 16001)
+
+Promotes all verified `1.0.2-beta.1` through `1.0.2-beta.3` enhancements and live QA fixes into **Snuggies `v1.0.2` Full Stable** (100% Blizzard TOS-compliant, Horde & Alliance identical, zero `/run` or `/script`, 100% byte-identical `WOWEngine` sync):
+
+- **Host Wrap-Up Joke Pool & Reliable Host Detection (`ERR-051`):**
+  - Expanded `SnuggiesJokes.lua` to **3,500 unique WoW: Forever lines** (`7 Lua 5.1-chunked pools × 500`, zero duplicates) with a dedicated **500-line `HOST_LEAVE_LINES` Host Wrap-Up pool** (zero guest `"thanks for the invite"` phrasing!) playfully reminding campers to finish their 3/3 Cozy stacks and head out whenever cozy.
+  - Added persistent session host tracking (`S.hostedCurrentGroup` + `S:IsCurrentGroupHost()`) so a host is never mistaken for a guest on Stack 3/3 (`Host Wrap-Up (/p)`), Leave Party, or Farewell toasts even after `bagDownUntil` expires, plus `/snuggies joke hostleave` preview.
+- **Zero-Bleed Window & Toast Z-Order Fix (`ERR-050`):**
+  - Removed hardcoded `SetFrameLevel(30)` on `SnuggiesToastFrame` and enabled `SetToplevel(true)` + `Raise()` on show for both `SnuggiesToastFrame` and `SnuggiesMainFrame` so close (`X`) buttons never bleed across sibling `HIGH`-strata windows, while strictly preserving `ERR-045` (`HIGH` strata below Blizzard's `DIALOG` `StaticPopup1` Resurrection/Release Spirit popup).
+- **Advisory Camp Party PvP Flag Mismatch Warning & Non-Leader Bag-Owner Leave Guard (`FU-084`):**
+  - Added lightweight 180s-debounced advisory `S:CheckCampPvPMismatch()` checking `GetPVPDesired()` and `UnitIsPVP("player") ~= UnitIsPVP("party1..4")` across Horde & Alliance parties (strictly advisory, zero `SetPVP()` calls) guiding players to keep Player vs. Player on **`Disabled`** *(the default setting — even on PvP servers!)* via portrait right-click or `/pvp`, plus `pvpMismatchWarning` toggle, Hub status indicator, and `/snuggies pvp`.
+  - Protected non-leaders with their own Cozy Sleeping Bag down (`time() <= bagDownUntil`) from ever seeing the 3/3 guest `"Leave Party"` nudge before guests finish resting.
+
 ## 1.0.2-beta.3 (2026-12-07 — Host Wrap-Up / Goodbye Joke Pool & Reliable Host Detection)
 
 - **Dedicated 500-Line Host Wrap-Up / Goodbye Joke Pool (`HOST_LEAVE_LINES` in `SnuggiesJokes.lua`):** Expanded the Lua 5.1-safe WoW: Forever joke bank to **3,500 unique lines** (`7 pools × 500`, zero duplicates, Horde & Alliance identical) with 500 host-perspective wrap-up jokes (zero guest `"thanks for the invite"` phrasing!) playfully telling campers the host is fully toasted / wrapping up camp and to finish their 3/3 Cozy stacks and head out whenever cozy.
