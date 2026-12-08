@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2-beta.2 (2026-12-07 — Zero-Bleed Window & Toast Z-Order Fix — ERR-050)
+
+- **Zero-Bleed Window & Close-Button (`X`) Z-Order Fix (`ERR-050`):**
+  - Removed hardcoded `SetFrameLevel(30)` on `SnuggiesToastFrame` (`EnsureToastFrame` & `ShowToast`) so its `UIPanelCloseButton` (`X`) can never poke over `SnuggiesMainFrame` or sibling `HIGH`-strata windows.
+  - Enabled `SetToplevel(true)` + `Raise()` on show for both `SnuggiesToastFrame` and `SnuggiesMainFrame` so WoW's native window manager cleanly isolates each window and its entire child button subtree when clicked or opened.
+  - Strictly preserved `ERR-045` P0 Res-Popup safety: both frames remain in `HIGH` strata (above `MEDIUM` trackers like `WOWEngineSleepingBagFrame`, strictly below Blizzard's `DIALOG` `StaticPopup1` Resurrection/Release Spirit popup).
+
 ## 1.0.2-beta.1 (Camp Party PvP Flag Mismatch Warning & Non-Leader Bag-Owner Leave Guard — FU-084)
 
 - **Camp Party PvP Flag Mismatch Warning (`FU-084` Part 1):** Added lightweight, debounced (180s per mismatch signature) `S:CheckCampPvPMismatch()` checking `GetPVPDesired()` (manual PvP toggle forced Enabled) and `UnitIsPVP("player") ~= UnitIsPVP("party1..4")` across Horde & Alliance parties during `EvaluatePlayerBuffs()`, `GROUP_ROSTER_UPDATE`, `UNIT_FACTION`, and `ArmBagDown()`. Strictly advisory (never calls `SetPVP()` automatically): warns players to set Player vs. Player back to `Disabled` (the default setting — even on PvP servers!) via portrait right-click or `/pvp` so everyone can share the Cozy Sleeping Bag. Added Settings toggle `pvpMismatchWarning` (default ON), Hub status strip indicator, and `/snuggies pvp` quick status command.
