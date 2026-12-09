@@ -2,8 +2,6 @@
 
 ## 1.0.3 (2026-12-09 — Dec 9 WoW: Forever Raid Launch)
 
-*Staged locally on `release/dec9-raid-patch` — held unpushed/untagged until Dec 9 patch day!*
-
 - **Automatic Cozy Stack 1/2/3 Jokes in `/p` (No Popup Window):** Gaining Cozy Stack **1/3**, **2/3**, or **3/3** now fires **1** deduped joke directly to `"PARTY"` (`SendChatMessage(line, "PARTY")` — 100% Blizzard `1.60.1` TOS-safe, non-hardware-protected) with zero toast popup clutter! Solo players get a clean local chat line (never calling unprotected open-world `"SAY"`), and the feature remains toggleable via `restedStackJokes` in Settings.
 - **Automatic Post-Stack-3 Host Wrap-Up / Guest Farewell Joke in `/p` (No Popup Window):** `2.5s` after gaining Stack 3/3, Snuggies automatically posts **1** unique wrap-up joke in `"PARTY"` (`HOST_LEAVE_LINES` for Hosts reminding guests to finish their stacks and head out; `CHEEKY_LEAVE_LINES` for Guests thanking the host) — strictly once per camp session, never auto-kicking or force-leaving the Host, and eliminating all automatic farewell/turnover popup windows on Stack 3 or leaving party.
 - **Restored `[Snooze 15m]` Button & Fixed `X` Close on `<= 60m` Refresh/Host Toast:** Added a dedicated 3rd `[Snooze 15m]` button alongside `[Host a Snuggie!]` and `[Ask Instead (/s)]` (clean `468px` 3-button layout, zero overlap/clipping) and wired the toast `X` close button to trigger the same 15-minute snooze (`snoozeUntil = time() + 900`) so `<= 60m` buff checks never immediately re-open a dismissed prompt.
