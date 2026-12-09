@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4-beta.1 (2026-12-09 — 1,000 Unique Fun Host Invite `/s` Messages — FU-087)
+
+- **1,000 Unique Fun Host Invite `/s` Shouts (`HOST_INVITE_LINES` in `SnuggiesJokes.lua`, `FU-087`):** Expanded the Lua 5.1-safe WoW: Forever (`1.60.1`) joke bank to **4,500 total unique lines** (`0` duplicates, `<= 191` chars, Gate-6 clean with zero non-Forever bleed, Horde & Alliance identical). Every single Host Invite line mixes cozy campfire/sleeping-bag/Forever-zone/tavern humor with a clear whisper-for-invite CTA (`whisper me`, `pst me`, `whisper for`, `pst for`) that triggers auto-invite for strangers while auto-excluding fellow Snuggies hosts!
+- **Non-Repeating Shuffle-Bag Wired Everywhere Hosts Shout (`Snuggies.lua`):** Replaced the static Host `/s` shout with `S:NextHostInviteLine()` across `ShowHostInviteToast` (`Invite for Snuggies (/s)` rotates live on every click!), `InvitePlayerForSnuggies` (`Shout Host Invite (/s)`), and the Main Hub `/s` button (dynamically flips to `Host (/s)` when Host Mode is active!).
+- **New Preview Command:** Test random lines anytime with **`/snuggies joke hostinvite`** (or inspect all 8 pools via `/snuggies joke`). All `v1.0.3` auto Stack 1–3, auto post-Stack-3 wrap-up, and `[Snooze 15m]` / `X` close fixes remain 100% intact.
+
 ## 1.0.3 (2026-12-09 — Dec 9 WoW: Forever Raid Launch)
 
 - **Automatic Cozy Stack 1/2/3 Jokes in `/p` (No Popup Window):** Gaining Cozy Stack **1/3**, **2/3**, or **3/3** now fires **1** deduped joke directly to `"PARTY"` (`SendChatMessage(line, "PARTY")` — 100% Blizzard `1.60.1` TOS-safe, non-hardware-protected) with zero toast popup clutter! Solo players get a clean local chat line (never calling unprotected open-world `"SAY"`), and the feature remains toggleable via `restedStackJokes` in Settings.
