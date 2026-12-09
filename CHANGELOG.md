@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.4 (2026-12-09 — Full Stable Release — WoW: Forever 1.60.1 / Interface 16001)
+
+Promotes all verified `1.0.4-beta.1` (`FU-087`) upgrades into **Snuggies `v1.0.4` Full Stable** (Dec 9 morning audit confirmed `0` Snuggies errors; 100% Blizzard TOS-compliant, Horde & Alliance identical, zero `/run` or `/script`, 100% SHA-256 byte-identical `WOWEngine` companion sync):
+
+- **1,000 Unique Fun Host Invite `/s` Shouts (`HOST_INVITE_LINES` in `SnuggiesJokes.lua`, `FU-087`):** Expanded the Lua 5.1-safe WoW: Forever (`1.60.1`) joke bank to **4,500 total unique lines** (`0` duplicates, `<= 191` chars, Gate-6 clean with zero non-Forever bleed, Horde & Alliance identical). Every Host Invite line blends cozy campfire/sleeping-bag/Forever-zone/tavern humor with a clear whisper-for-invite CTA (`whisper me`, `pst me`, `whisper for`, `pst for`) that reliably triggers Host Auto-Invite for strangers while keeping fellow hosts excluded.
+- **Non-Repeating Fisher-Yates Shuffle-Bag Wired Everywhere Hosts Shout (`Snuggies.lua`):** Wired `S:NextHostInviteLine()` across `ShowHostInviteToast` (`Invite for Snuggies (/s)` rotates live on every click), `InvitePlayerForSnuggies` (`Shout Host Invite (/s)`), and the Main Hub `/s` button (flips cleanly to `Host (/s)` when Host Mode is active).
+- **Instant Preview & Full `v1.0.3` Reliability Preserved:** Preview lines anytime via **`/snuggies joke hostinvite`** (all 8 pools via `/snuggies joke`). Keeps all verified `v1.0.3` auto Stack 1–3 `/p` jokes, auto post-Stack-3 Host Wrap-Up / Guest Leave `/p` jokes (zero popups), `[Snooze 15m]` + `X` close fix on `<= 60m` toasts, `ERR-045` (`HIGH` strata below Blizzard `DIALOG` Res/Release Spirit), `ERR-050` (`SetToplevel(true)` zero-bleed Z-order), `ERR-051`, and `FU-084` (`PvP` mismatch advisory + bag-owner leave guard) 100% intact.
+
 ## 1.0.4-beta.1 (2026-12-09 — 1,000 Unique Fun Host Invite `/s` Messages — FU-087)
 
 - **1,000 Unique Fun Host Invite `/s` Shouts (`HOST_INVITE_LINES` in `SnuggiesJokes.lua`, `FU-087`):** Expanded the Lua 5.1-safe WoW: Forever (`1.60.1`) joke bank to **4,500 total unique lines** (`0` duplicates, `<= 191` chars, Gate-6 clean with zero non-Forever bleed, Horde & Alliance identical). Every single Host Invite line mixes cozy campfire/sleeping-bag/Forever-zone/tavern humor with a clear whisper-for-invite CTA (`whisper me`, `pst me`, `whisper for`, `pst for`) that triggers auto-invite for strangers while auto-excluding fellow Snuggies hosts!
