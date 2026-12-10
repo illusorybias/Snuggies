@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.5 (2026-12-09 — Host Invite Toast Stays Up Until Dismissed or 5/5 Full — ERR-054)
+
+- **Fixed Host Invite Toast Vanishing When First Camper Joins (`ERR-054`):**
+  - Root cause: `GROUP_ROSTER_UPDATE` and `EvaluatePlayerBuffs()` previously dismissed `"host"` toasts whenever `HasOpenPartySlot()` returned `false` (which fired on the initial `0 -> 2` WoW `1.60.1` party-formation tick before `UnitIsGroupLeader("player")` resolved, or for non-leader bag owners), and `InvitePlayerForSnuggies` / redirect toasts could overwrite the live `(X/5)` Host Invite toast.
+  - Added `S:SyncHostInviteToast()` and `S:DismissHostToast()`: the `Cozy Sleeping Bag Down! (X/5)` Host Invite toast now stays visible across `1/5 -> 2/5 -> 3/5 -> 4/5` joins, updating the live party count in place while `[Invite for Snuggies (/s)]` rotates through all `1,000` `HOST_INVITE_LINES` on every click.
+  - Auto-hides **ONLY** when the party reaches **`5/5` full** (printing `"Snuggies camp is full (5/5)!"`), when the player explicitly clicks **`X`** or **`[Snooze 15m]`** (setting `_hostToastDismissed` + 15m snooze), or on death/ghost (`ERR-045` Res/Release Spirit yield). Clicking `Host Mode ON` keeps the Host Invite toast open instead of hiding it.
+- **All Safeguards Preserved:** Guest `"refresh"` / `"ask"` toasts still auto-hide immediately upon joining a group or sitting resting (`ERR-048`), and `ERR-045` (`HIGH` strata), `ERR-050` (`SetToplevel(true)`), `ERR-051`/`ERR-052`, `FU-084`, `FU-085`, and `FU-087` remain 100% intact. 100% SHA-256 byte-identical companion mirror synced to `WOWEngine`.
+
 ## 1.0.4 (2026-12-09 — Full Stable Release — WoW: Forever 1.60.1 / Interface 16001)
 
 Promotes all verified `1.0.4-beta.1` (`FU-087`) upgrades into **Snuggies `v1.0.4` Full Stable** (Dec 9 morning audit confirmed `0` Snuggies errors; 100% Blizzard TOS-compliant, Horde & Alliance identical, zero `/run` or `/script`, 100% SHA-256 byte-identical `WOWEngine` companion sync):
