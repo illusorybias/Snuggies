@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.6 (2026-12-10 — Mode A Zero-Popup Camp Automation & Raid Warning Alerts — FU-089)
+
+- **Raid Warning Milestones (`60m -> 16m`) & Last-15m Clickable Popup (`FU-089`):** Replaced `<= 60m` popup spam with native client-side `RaidNotice_AddMessage(RaidWarningFrame, ...)` alerts (+ optional `SOUNDKIT.RAID_WARNING`) at `60m`, `45m`, and `30m` showing Host Ready vs. Ask Mode status. The clickable `[Host a Snuggie!] / [Ask Instead (/s)] / [Snooze 15m]` toast now appears only in the final `15` minutes (`<= 15m`), preserving `ERR-052` `[Snooze 15m]` + `X` snooze, `ERR-050` `SetToplevel(true)`, and `ERR-045` `HIGH` strata / death-hide safety.
+- **Auto-Toggle Host vs. Ask Mode (`211527` Cooldown Sync):** Added `S:SyncAutoHostMode()` (`autoToggleHostByBag`, default ON, `/snuggies automode`) to automatically enable Host Mode (whisper auto-invite) when Cozy Sleeping Bag (`211527`) is owned and off cooldown, and switch to Ask Mode when on cooldown. **Host Lock Guard:** keeps Host Mode locked ON for the full active camp while `time() <= bagDownUntil` or `hostedCurrentGroup` is true.
+- **Host Invite Nudge Cadence (`30s / 90s / 150s` — Zero Outdoor Timer `/say`):** Added cancellable `30s`, `90s`, and `150s` nudges on the persistent `Cozy Sleeping Bag Down! (X/5)` toast (`ERR-054`) that pre-load a fresh random shout from `HOST_INVITE_LINES` (`1,000` lines), softly highlight `[Invite for Snuggies (/s)]`, and show a crisp Raid Warning cue so 1 click fires `/s` cleanly with zero taint.
+- **Automated `/party` Joke Cadence (Full `0–180s` & Refresh `0–60s`):** Preserves event-driven `60s` (`1/3`), `120s` (`2/3`), and `180s` (`3/3`) `/p` jokes and adds automatic Refresh Camp (`0–60s`) detection when sitting at `3/3` (`< 115m` remaining) with cancellable `15s` and `45s` `/p` jokes plus completion detection on `UNIT_AURA` duration jump (`>= 116m`). Pending timers cancel immediately on early exit, party leave, or death.
+- **Mode A — Zero-Popup Auto Guest Checkout (`autoLeaveWhenRested`, default ON, `/snuggies autoleave`):** On `3/3` or `60s` refresh completion, Guests automatically send a `/p` farewell joke (`CHEEKY_LEAVE_LINES`), wait `1.75s` for chat delivery, call `C_PartyInfo.LeaveParty()`, and receive a crisp Raid Warning stand cue (`"Tap Space/W to stand & roll!"`). **Hard `FU-084` Host Guard:** Hosts send a `HOST_LEAVE_LINES` wrap-up joke + Raid Warning and **NEVER** auto-leave while hosting. Added `/snuggies raidwarn` toggle and updated Settings UI & `/snuggies status`.
+
 ## 1.0.5 (2026-12-09 — Host Invite Toast Stays Up Until Dismissed or 5/5 Full — ERR-054)
 
 - **Fixed Host Invite Toast Vanishing When First Camper Joins (`ERR-054`):**
