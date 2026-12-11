@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.7 (2026-12-11 — User-Selectable Party / General Zone / Say Chat Channels)
+
+- **User-Selectable Chat Channels (`Party` / `General Zone` / `Say`):** Players can now choose independently where **Points & Stack Jokes** (`pointsChatChannel`, default: `PARTY`) and **Ask / Host / Thanks / Farewell Shouts** (`shoutChatChannel`, default: `SAY`) are posted — saved in `SnuggiesDB.settings` (or `WOWEngineDB.snuggies.settings`).
+- **Dynamic Zone General Channel Resolution (`GetChannelList()` / `GetChannelName()`):** Automatically detects your current zone's General channel ID (`/<id>`, supporting localized `_G.GENERAL`, 3-tuple and 2-tuple returns, and 100% Horde + Alliance parity) and refreshes automatically on `CHANNEL_UI_UPDATE` and `ZONE_CHANGED_NEW_AREA`, gracefully falling back to `/s` if not joined in General (or when solo in Party mode).
+- **100% Blizzard TOS & WoW: Forever (`1.60.1`) Hardware-Event Compliant:**
+  - **`Party (/p)` Points (Default):** Preserves Mode A zero-popup automatic Stack `1/3`, `2/3`, `3/3`, Refresh (`15s`/`45s`), and Wrap-Up/Farewell jokes directly in Party chat.
+  - **`General Zone` & `Say (/s)` Outdoors:** Zero automated outdoor `SendChatMessage(..., "CHANNEL"|"SAY")` calls — all General and Say messages fire strictly through 1-click hardware-safe `SecureActionButtonTemplate` buttons (`/<id> <line>` or `/say <line>`), with secondary `Send in /p` actions when grouped and full `FU-084` Host protection preserved.
+- **Settings UI & Slash Commands:** Added two 3-button channel selector rows (`Party (/p)` | `General (/<id>)` | `Say (/s)`) with active highlights, live resolved status readouts, hover tooltips, and a Blizzard TOS note in `Settings & Macros`, plus `/snuggies channel [party|general|say]`, `/snuggies channel points [party|general|say]`, `/snuggies channel shouts [say|general|party]`, and updated `/snuggies status`. 100% SHA-256 byte-identical companion mirror synced to `WOWEngine`.
+
 ## 1.0.6 (2026-12-10 — Mode A Zero-Popup Camp Automation & Raid Warning Alerts — FU-089)
 
 - **Raid Warning Milestones (`60m -> 16m`) & Last-15m Clickable Popup (`FU-089`):** Replaced `<= 60m` popup spam with native client-side `RaidNotice_AddMessage(RaidWarningFrame, ...)` alerts (+ optional `SOUNDKIT.RAID_WARNING`) at `60m`, `45m`, and `30m` showing Host Ready vs. Ask Mode status. The clickable `[Host a Snuggie!] / [Ask Instead (/s)] / [Snooze 15m]` toast now appears only in the final `15` minutes (`<= 15m`), preserving `ERR-052` `[Snooze 15m]` + `X` snooze, `ERR-050` `SetToplevel(true)`, and `ERR-045` `HIGH` strata / death-hide safety.
