@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.11 (2026-12-12 — Mutually-Exclusive Sleeping Bag Arrow & Main Window UX — FU-095)
+
+- **Mutually-Exclusive Arrow ↔ Main Window State Machine (`SleepingBagTracker.lua`, `FU-095`):** Eliminated dual-window screen clutter so the compact Directional Arrow and Main Quest Tracker window are **never** both on screen at the same time:
+  - **Arrow Shown → Main Window Auto-Hides:** Opening the Nav Arrow (via `Arrow`, `Pin / Track`, or `/sleepbag arrow`) automatically hides `WOWEngineSleepingBagFrame`, and passive quest/bag updates seamlessly advance the Arrow to the next step without popping the Main Window back up.
+  - **Manual Arrow Close (`X` or `/sleepbag arrow` off) → Main Window Restores:** Clicking `X` on `WOWEngineSleepingBagArrowFrame` or toggling `/sleepbag arrow` off immediately restores `WOWEngineSleepingBagFrame` for step inspection or dismissal.
+  - **Main Window Close (`X`) → Fully Closed:** Closing `WOWEngineSleepingBagFrame` when the Arrow isn't up closes everything cleanly. Explicitly opening the Main Window (`/sleepbag` or Hub button) cleanly hides any active Arrow.
+  - **Strict Safety Guards Preserved (`ERR-045` / Item `211527`):** Death/ghost (`PLAYER_DEAD` / `UnitIsDeadOrGhost`), owning/looting Cozy Sleeping Bag (`211527`), and explicit character disable (`/sleepbag off`) hide both windows and **never** pop the Main Window back up.
+- **All `v1.0.9` / `v1.0.10` Optimizations & Breadcrumbs Preserved:** Zero-alloc 20 Hz arrow hot path, `FU-094` secret-path breadcrumbs, `HIGH` strata, `SetToplevel(true)`, `0` `DIALOG` frames, `0` global leaks, `0` unlocalized stdlib calls.
+
 ## 1.0.10 (2026-12-12 — Auto-Advancing Secret-Path Breadcrumbs for Cozy Sleeping Bag Tracker — FU-094)
 
 - **Auto-Advancing Secret-Path Breadcrumbs (`SleepingBagTracker.lua`, `FU-094`):** Added verified multi-leg approach waypoints (`waypoints`) with smart proximity/zone skip-guards across the Lv14+ Cozy Sleeping Bag (`211527`) questline (Horde & Alliance parity):
