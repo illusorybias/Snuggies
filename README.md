@@ -1,4 +1,4 @@
-# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.0.8`
+# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.0.9`
 
 **Snuggies** is a lightweight, 100% free, Blizzard TOS-compliant World of Warcraft: Forever (`Interface 16001`) addon by **IllusoryBias** for earning your Cozy Sleeping Bag (built-in Lv14+ Quest Tracker & cross-continent fastest Boat/Zeppelin arrow), managing campfire & sleeping bag invites with Mode A zero-popup camp automation, 4,500 unique WoW: Forever jokes, and peer-synced **Horde & Alliance Snuggies Leaderboards**.
 

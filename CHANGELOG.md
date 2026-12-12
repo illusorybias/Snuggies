@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.9 (2026-12-12 — Full Lua Performance, Zero-Alloc Arrow & C++ Event Filtering Sweep)
+
+- **P1 C++ Engine-Level Event Filtering (`Snuggies.lua`):** Moved `UNIT_AURA` and `UNIT_SPELLCAST_SUCCEEDED` to `RegisterUnitEvent(..., "player")` and `UNIT_FACTION` to dedicated unit-filtered listeners (`"player"`, `"party1"`..`"party4"`), eliminating 99%+ of non-player aura/cast/faction Lua dispatches in 40-man raids and crowded cities.
+- **P1 Zero-Allocation 20 Hz Directional Arrow Hot Path (`SleepingBagTracker.lua`):** Reused module-level scratch tables (`routeScratch` / `transitScratch`), cached resolved cross-continent Boat/Zeppelin transit legs per `(map, continent, faction, step)` plus zone world sizes, gated header/subtitle and distance `string.format` updates strictly on step/transit/integer-yard transitions, and localized all hot `math_*` / `str_*` / `tinsert` stdlib helpers (`0` CPU when hidden, near-zero GC while active).
+- **P2 Combat GCD Cooldown Gate (`Snuggies.lua`):** Short-circuited `BAG_UPDATE_COOLDOWN` immediately while `InCombatLockdown()` and throttled out-of-combat checks to `0.5s`, removing per-GCD combat overhead completely.
+- **P2 Cached General Zone Channel Resolution (`Snuggies.lua`):** Cached `GetGeneralChannelInfo()` (`genId, genName`) and invalidated strictly on `CHANNEL_UI_UPDATE`, `ZONE_CHANGED_NEW_AREA`, and `PLAYER_ENTERING_WORLD`, using zero-table `select()` scanning over `GetChannelList()` instead of allocating temporary tables/closures.
+- **P3 Stdlib Localization & Repo Hygiene:** Localized all remaining `string.*`, `math.*`, and `table.*` calls across `Snuggies.lua` and `SleepingBagTracker.lua` (`0` unlocalized stdlib calls, `0` global leaks, `0` `DIALOG` frames, `SetToplevel(true)` preserved) and added `branding/shots/` to `.gitignore`.
+
 ## 1.0.8 (2026-12-12 — Bundled Lv14+ Sleeping Bag Quest Tracker w/ Cross-Continent Boat/Zeppelin Arrow & Universal Suite Bridge)
 
 - **Bundled Cozy Sleeping Bag Quest Tracker (`SleepingBagTracker.lua`, `ERR-060` / `FU-091`):**
