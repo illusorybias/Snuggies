@@ -1,8 +1,10 @@
-# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.0.7`
+# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.0.8`
 
-**Snuggies** is a lightweight, 100% free, Blizzard TOS-compliant World of Warcraft: Forever (`Interface 16001`) addon by **IllusoryBias** for managing Cozy Sleeping Bag & campfire invites with Mode A zero-popup camp automation, 4,500 unique WoW: Forever jokes, and peer-synced **Horde & Alliance Snuggies Leaderboards**.
+**Snuggies** is a lightweight, 100% free, Blizzard TOS-compliant World of Warcraft: Forever (`Interface 16001`) addon by **IllusoryBias** for earning your Cozy Sleeping Bag (built-in Lv14+ Quest Tracker & cross-continent fastest Boat/Zeppelin arrow), managing campfire & sleeping bag invites with Mode A zero-popup camp automation, 4,500 unique WoW: Forever jokes, and peer-synced **Horde & Alliance Snuggies Leaderboards**.
 
 ## Features
+
+- **Bundled Lv14+ Cozy Sleeping Bag Quest Tracker & Cross-Continent Boat/Zeppelin Arrow (`SleepingBagTracker.lua`)**: Don't have Item `211527` yet? Click **`Get Sleeping Bag! (Route)`** in the Snuggies Hub (or **`Get Bag Route`** on Ask toasts, or run `/sleepbag` / `/snuggies quest`) for an auto-advancing 6-step Horde & Alliance quest tracker with a live rotating directional arrow (`0` CPU when hidden), automatic fastest cross-continent Boat/Zeppelin routing (Orgrimmar/Undercity/Grom'gol Zeppelins, Ratchet/Booty Bay, Menethil/Auberdine/Theramore & Rut'theran), and optional TomTom/Map Pin auto-flip on arrival! Once you loot your Cozy Sleeping Bag, the quest tracker automatically retires and hands off seamlessly to Snuggies Host Mode.
 
 - **Campfire & Sleeping Bag Detection**: Automatically tracks your **Cozy Fire** aura, **Tent XP%**, **Cozy Sleeping Bag** `Well-Rested` buff stacks (`0–3`) and remaining duration, bag casts (`Unroll Bag` / Item `211527`), and bag ownership/cooldown.
 - **Raid Warning Milestones (`60m → 16m`) & Final-15m Clickable Toast (`FU-089`)**: Zero popup spam above `15m` — fires native client-side Raid Warnings at `60m`, `45m`, and `30m` showing Host Ready vs. Ask Mode, and surfaces the clickable `[Host a Snuggie!] / [Ask Instead (/s)] / [Snooze 15m]` toast only in the final `15` minutes.
@@ -12,7 +14,7 @@
 - **Automated `/party` Joke Cadence (Full `0–180s` & Refresh `0–60s`)**: Automatically posts 1 unique joke in `/p` (zero popups!) on Stack `1/3`, `2/3`, and `3/3`, plus `15s` and `45s` jokes during `3/3` Refresh Camps (`< 115m`), cancelling pending timers immediately if you leave early — or pops 1-click hardware-safe General/Say toasts when those channels are selected.
 - **Mode A — Zero-Popup Auto Guest Checkout (`autoLeaveWhenRested`)**: On `3/3` or `60s` refresh completion, Guests automatically post a `/p` farewell joke, wait `1.75s`, leave the camp party via `C_PartyInfo.LeaveParty()`, and get a crisp Raid Warning cue (`"Tap Space/W to stand & roll!"`). **Hard `FU-084` Host Guard**: Hosts post a `HOST_LEAVE_LINES` wrap-up joke + Raid Warning and **NEVER** auto-leave while hosting!
 - **4,500 Unique WoW: Forever Jokes + PvP Mismatch Advisory (`FU-084`)**: Non-repeating Fisher-Yates shuffle bags across 8 pools, advisory-only camp party PvP flag mismatch detection (`/snuggies pvp`), and 1-click non-leader Suggest Invite to Group Leader.
-- **Peer-Synced Horde & Alliance Leaderboard + Dual Themes + Zero-Conflict WOWEngine Companion**: Switch live between **IllusoryBias Navy & Gold** (`#0A192F` / `#F5A623`) and **Standard WoW In-Game** theme — shares a single `_G.SnuggiesLoaded` instance seamlessly when installed alongside **[WOWEngine](https://www.curseforge.com/wow/addons/wowengine)**.
+- **Peer-Synced Horde & Alliance Leaderboard + Dual Themes + Universal `_G.WOWEngineModules` Bridge**: Switch live between **IllusoryBias Navy & Gold** (`#0A192F` / `#F5A623`) and **Standard WoW In-Game** theme — registers both `Snuggies` and `SleepingBagTracker` in `_G.WOWEngineModules` (alongside backwards-compatible `_G.SnuggiesLoaded`) so standalone + **[WOWEngine](https://www.curseforge.com/wow/addons/wowengine)** share one zero-conflict instance seamlessly.
 
 ## 100% TOS-Compliant Macros (Zero `/run` or `/script`)
 
@@ -44,6 +46,7 @@
 ## Slash Commands
 
 - `/snuggies` or `/snug` — Open Leaderboard, Stats Graph & Settings
+- `/sleepbag` or `/snuggies quest` — Open the Lv14+ Cozy Sleeping Bag Quest Tracker & Cross-Continent Boat/Zeppelin Arrow (`pin`, `arrow`, `on`, `off`, `status`)
 - `/snuggies channel [party|general|say]` — Show or set Snuggies chat channel (or granularly: `/snuggies channel points <mode>` & `/snuggies channel shouts <mode>`)
 - `/snuggies toggle` | `on` | `off` — Toggle Host Auto-Invite Mode manually
 - `/snuggies autoleave` — Toggle Mode A Guest Auto-Leave when Well-Rested (default ON; Hosts never auto-leave)

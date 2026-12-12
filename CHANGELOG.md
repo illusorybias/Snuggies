@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.8 (2026-12-12 — Bundled Lv14+ Sleeping Bag Quest Tracker w/ Cross-Continent Boat/Zeppelin Arrow & Universal Suite Bridge)
+
+- **Bundled Cozy Sleeping Bag Quest Tracker (`SleepingBagTracker.lua`, `ERR-060` / `FU-091`):**
+  - Bundled the full 6-step Horde & Alliance Lv14+ Cozy Sleeping Bag quest tracker directly inside `Snuggies` with 100% standalone zero-dependency execution (persisting per-character progress in `SnuggiesDB.sleepingBagTracker` when standalone, or `WOWEngineDB` when `WOWEngine` is installed).
+  - Includes the live rotating **Cross-Continent Boat/Zeppelin Directional Arrow** (`0` CPU when hidden, `HIGH` strata, `SetToplevel(true)`), automatically routing to the fastest faction-legal dock or zeppelin tower (Orgrimmar/Undercity/Grom'gol Zeppelins, Ratchet/Booty Bay, Menethil/Auberdine/Theramore, and Teldrassil/Rut'theran) and auto-flipping TomTom / Map Pins straight to the quest objective upon continent arrival.
+- **Seamless Snuggies Lifecycle Tie-In & Auto-Handoff:**
+  - Added a **`Get Sleeping Bag! (Route)`** button in the Snuggies Hub header and **`Get Bag Route`** option on Ask refresh toasts whenever a Lv14+ character does not yet own Item `211527`.
+  - Added `/sleepbag` (and `/sleepingbag` / `/snuggies quest [pin|arrow|on|off|status]`) slash commands and synced dual-theme switching (IllusoryBias Navy/Gold vs. Standard WoW) across both windows.
+  - Once Cozy Sleeping Bag (`211527`) is looted/completed, the quest tracker automatically retires and hands off seamlessly to Snuggies Host Mode (`OnSleepingBagQuestOwned()`).
+- **Universal `_G.WOWEngineModules` Zero-Conflict Bridge:** Upgraded `Snuggies.lua` to publish `_G.WOWEngineModules["Snuggies"]` alongside backwards-compatible `_G.SnuggiesLoaded` / `_G.Snuggies` and preserved `_G.WOWEngineModules["SleepingBagTracker"]` single-instance guards so running standalone `Snuggies` + `WOWEngine` loads strictly one instance (`0` duplicate frames, arrows, or events) with 100% SHA-256 portable parity across all 3 Lua files.
+
 ## 1.0.7 (2026-12-11 — User-Selectable Party / General Zone / Say Chat Channels)
 
 - **User-Selectable Chat Channels (`Party` / `General Zone` / `Say`):** Players can now choose independently where **Points & Stack Jokes** (`pointsChatChannel`, default: `PARTY`) and **Ask / Host / Thanks / Farewell Shouts** (`shoutChatChannel`, default: `SAY`) are posted — saved in `SnuggiesDB.settings` (or `WOWEngineDB.snuggies.settings`).
