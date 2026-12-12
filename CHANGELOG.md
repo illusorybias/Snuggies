@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.10 (2026-12-12 — Auto-Advancing Secret-Path Breadcrumbs for Cozy Sleeping Bag Tracker — FU-094)
+
+- **Auto-Advancing Secret-Path Breadcrumbs (`SleepingBagTracker.lua`, `FU-094`):** Added verified multi-leg approach waypoints (`waypoints`) with smart proximity/zone skip-guards across the Lv14+ Cozy Sleeping Bag (`211527`) questline (Horde & Alliance parity):
+  - **Step 3 (`79980`, Stonetalon Mountains `1442`):** Routes first to hidden trail entrance `50.9, 52.3` (`30 yd` latch, or skips automatically if already on the upper trail `x < 48`, `y 48..56` or within `35 yds` of Pocket Litter `40.8, 52.6`), then flips seamlessly to `40.8, 52.6`.
+  - **Step 5 (`79975`, Loch Modan `1432`):** Routes onto Stonewrought Dam top walkway `46.1, 13.6` (`35 yd` latch, or skips if within `25 yds` of `49.4, 12.9`), then guides to the north-ledge drop at `49.4, 12.9`.
+  - **Step 6 (`79976`, Hillsbrad `1424` -> Arathi `1417`):** Enforces the mandatory Hillsbrad cart-jump approach `87.3, 49.6` (`25 yd` latch, even if standing in Arathi Highlands!) unless already atop Thoradin's Wall within `20 yds` of `22.5, 24.1`, then flips to Messenger Bag & Satchel at `22.5, 24.1`.
+  - **Steps 1, 2 & 4:** Crisp verified subtitles for Barrens (`46.4, 73.9`), Westfall (`37.4, 50.7`), and Stonetalon hilltop jump (`39.6, 49.8`).
+- **Cross-Continent Transit -> Breadcrumb -> Final Objective + Live Pin Auto-Advance:** Preserves `ERR-060` cross-continent Boat/Zeppelin routing first, then auto-advances BOTH the rotating directional arrow (`Path 1/2` -> `Path 2/2` with subtle chime) AND active TomTom / native Blizzard map pins the instant you pass each breadcrumb trigger radius (including a `0`-CPU-when-idle watcher for TomTom-only users).
+- **Zero-Alloc `v1.0.9` Performance Preserved:** Reuses `routeScratch` / `transitScratch`, caches header/subtitle/distance formatting, and passes with `0` Lua errors, `0` TOS hits, `0` global leaks, `0` unlocalized stdlib calls, and `SetToplevel(true)` on every frame.
+
 ## 1.0.9 (2026-12-12 — Full Lua Performance, Zero-Alloc Arrow & C++ Event Filtering Sweep)
 
 - **P1 C++ Engine-Level Event Filtering (`Snuggies.lua`):** Moved `UNIT_AURA` and `UNIT_SPELLCAST_SUCCEEDED` to `RegisterUnitEvent(..., "player")` and `UNIT_FACTION` to dedicated unit-filtered listeners (`"player"`, `"party1"`..`"party4"`), eliminating 99%+ of non-player aura/cast/faction Lua dispatches in 40-man raids and crowded cities.
