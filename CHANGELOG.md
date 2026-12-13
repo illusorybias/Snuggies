@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.12 (2026-12-13 — AddOn List Tree Grouping, Custom Icon & WOWEngine Modular Sub-Addon Parity)
+
+- **WoW AddOn List Tree Grouping & Custom Icon (`Snuggies.toc`, `Media/Snuggies-Icon.tga`):** Added `## Group: WOWEngine`, `## Category: Professions`, and a crisp custom `64x64` uncompressed 32-bit RGBA TGA icon (`## IconTexture: Interface\AddOns\Snuggies\Media\Snuggies-Icon`) so standalone `Snuggies` nests cleanly under the `WOWEngine` AddOn List tree with native icon branding while keeping `## Interface: 16001`, `## OptionalDeps: WOWEngine`, and `## X-Curse-Project-ID: 1854001`.
+- **100% Byte-Identical `WOWEngine_Snuggies` Sub-Addon Parity:** Aligned `S.VERSION = "1.0.12"` and `SB.VERSION = "1.0.12"` across `Snuggies.lua`, `SnuggiesJokes.lua`, and `SleepingBagTracker.lua` for exact SHA-256 parity with `WOWEngine v1.61.9`'s prefixed `Modules/WOWEngine_Snuggies/` child sub-addon (zero folder collisions, zero duplicate frames/events via `_G.WOWEngineModules`).
+
 ## 1.0.11 (2026-12-12 — Mutually-Exclusive Sleeping Bag Arrow & Main Window UX — FU-095)
 
 - **Mutually-Exclusive Arrow ↔ Main Window State Machine (`SleepingBagTracker.lua`, `FU-095`):** Eliminated dual-window screen clutter so the compact Directional Arrow and Main Quest Tracker window are **never** both on screen at the same time:
