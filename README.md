@@ -1,4 +1,4 @@
-# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.0.12`
+# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.0.13`
 
 **Snuggies** is a lightweight, 100% free, Blizzard TOS-compliant World of Warcraft: Forever (`Interface 16001`) addon by **IllusoryBias** for earning your Cozy Sleeping Bag (built-in Lv14+ Quest Tracker & cross-continent fastest Boat/Zeppelin arrow), managing campfire & sleeping bag invites with Mode A zero-popup camp automation, 4,500 unique WoW: Forever jokes, and peer-synced **Horde & Alliance Snuggies Leaderboards**.
 
@@ -14,6 +14,7 @@
 - **Automated `/party` Joke Cadence (Full `0–180s` & Refresh `0–60s`)**: Automatically posts 1 unique joke in `/p` (zero popups!) on Stack `1/3`, `2/3`, and `3/3`, plus `15s` and `45s` jokes during `3/3` Refresh Camps (`< 115m`), cancelling pending timers immediately if you leave early — or pops 1-click hardware-safe General/Say toasts when those channels are selected.
 - **Mode A — Zero-Popup Auto Guest Checkout (`autoLeaveWhenRested`)**: On `3/3` or `60s` refresh completion, Guests automatically post a `/p` farewell joke, wait `1.75s`, leave the camp party via `C_PartyInfo.LeaveParty()`, and get a crisp Raid Warning cue (`"Tap Space/W to stand & roll!"`). **Hard `FU-084` Host Guard**: Hosts post a `HOST_LEAVE_LINES` wrap-up joke + Raid Warning and **NEVER** auto-leave while hosting!
 - **4,500 Unique WoW: Forever Jokes + PvP Mismatch Advisory (`FU-084`)**: Non-repeating Fisher-Yates shuffle bags across 8 pools, advisory-only camp party PvP flag mismatch detection (`/snuggies pvp`), and 1-click non-leader Suggest Invite to Group Leader.
+- **Unified 3-Tier `_G.IllusoryBiasHub` Minimap Consolidation (`IllusoryBiasHub.lua`)**: Displays Snuggies's own branded round `Media/Snuggies-Icon.tga` minimap button when installed solo (Left-Click: Snuggies Hub, Right-Click: Sleeping Bag Tracker, Shift-Click: Toggle Host, Drag: Move), automatically combines into the shared IllusoryBias Suite Quick Menu when 2+ standalones run without `WOWEngine`, and yields cleanly under `WOWEngine`'s round emblem when `WOWEngine` is installed — with a `"Keep Separate Minimap Icon"` opt-out checkbox in Settings and `/snuggies minimap`.
 - **Peer-Synced Horde & Alliance Leaderboard + Dual Themes + Universal `_G.WOWEngineModules` Bridge**: Switch live between **IllusoryBias Navy & Gold** (`#0A192F` / `#F5A623`) and **Standard WoW In-Game** theme — registers both `Snuggies` and `SleepingBagTracker` in `_G.WOWEngineModules` (alongside backwards-compatible `_G.SnuggiesLoaded`) so standalone + **[WOWEngine](https://www.curseforge.com/wow/addons/wowengine)** share one zero-conflict instance seamlessly.
 
 ## 100% TOS-Compliant Macros (Zero `/run` or `/script`)
@@ -59,6 +60,7 @@
 - `/snuggies buffs` | `pvp` — Inspect detected Campfire/Tent/Sleeping Bag buffs or check camp PvP flag parity
 - `/snuggies status` — Print current version, Host/AutoMode/AutoLeave/RaidWarn flags, buff status, and top faction leaders
 - `/snuggies theme` — Toggle IllusoryBias Navy & Gold vs. Standard WoW theme
+- `/snuggies minimap` — Toggle `"Keep Separate Minimap Icon"` opt-out for 3-tier IllusoryBias Suite minimap consolidation
 - `/snuggies demo` — Preview the refresh toast (`demo host` / `demo ask`)
 - `/snuggies testphrase <message>` — Test how the natural-language cuddle/bag/buff classifier evaluates any chat line
 

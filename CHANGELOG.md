@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.13 (2026-12-13 — Unified 3-Tier IllusoryBiasHub Minimap Consolidation & Matrix Card)
+
+- **Bundled Shared `IllusoryBiasHub.lua` (`hub.rev = 1`, byte-identical across `WOWEngine`, `Snuggies`, and `ForeverWaves`):** Loaded first in `Snuggies.toc` to govern 3-tier suite minimap consolidation cleanly on `PLAYER_LOGIN`:
+  - **Solo Standalone:** Displays Snuggies's own branded round `Media/Snuggies-Icon.tga` minimap button (Left-Click: Snuggies Hub, Right-Click: Sleeping Bag Tracker, Shift-Click: Toggle Host, Drag: Move with `0`-CPU idle drag handler).
+  - **2+ Standalones (No `WOWEngine`):** Auto-combines into the shared **IllusoryBias Forever Suite** minimap Quick Menu listing `Snuggies Hub` and `Sleeping Bag (Lv14+)` (`SB:ToggleUI()`).
+  - **With `WOWEngine` Installed:** Automatically yields/absorbs under `WOWEngine`'s round emblem while registering the dynamic `Snuggies Camp Leaderboards & Stats` Matrix Hub card.
+- **Opt-Out Toggle & Slash Command:** Added `"Keep Separate Minimap Icon"` checkbox in Settings (`db.separateMinimapIcon`) and `/snuggies minimap` quick toggle synced directly with `_G.IllusoryBiasHub:RefreshMinimapButtons()`.
+- **100% Byte-Identical Parity:** Aligned `S.VERSION = "1.0.13"` and `SB.VERSION = "1.0.13"` across `IllusoryBiasHub.lua`, `Snuggies.lua`, `SnuggiesJokes.lua`, and `SleepingBagTracker.lua` for exact SHA-256 mirror parity with `WOWEngine\Modules\WOWEngine_Snuggies\`.
+
 ## 1.0.12 (2026-12-13 — AddOn List Tree Grouping, Custom Icon & WOWEngine Modular Sub-Addon Parity)
 
 - **WoW AddOn List Tree Grouping & Custom Icon (`Snuggies.toc`, `Media/Snuggies-Icon.tga`):** Added `## Group: WOWEngine`, `## Category: Professions`, and a crisp custom `64x64` uncompressed 32-bit RGBA TGA icon (`## IconTexture: Interface\AddOns\Snuggies\Media\Snuggies-Icon`) so standalone `Snuggies` nests cleanly under the `WOWEngine` AddOn List tree with native icon branding while keeping `## Interface: 16001`, `## OptionalDeps: WOWEngine`, and `## X-Curse-Project-ID: 1854001`.
