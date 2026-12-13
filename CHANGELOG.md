@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.14 (2026-12-13 — Host Purple Diamond ({rt3}) Auto-Marker)
+
+- **Host Purple Diamond (`{rt3}`) Auto-Marker (`Snuggies.lua`):**
+  - Automatically marks the Host with a **Purple Diamond** (`SetRaidTarget("player", 3)`) when hosting a Cozy Sleeping Bag camp (dropping bag / `ArmBagDown`, toggling Host Mode ON, entering/re-entering a Cozy Sleeping Bag while hosting, and re-verifying on `GROUP_ROSTER_UPDATE` when a party forms or leadership resolves).
+  - Automatically clears the Purple Diamond (`SetRaidTarget("player", 0)`) the moment you **leave the Cozy Sleeping Bag**, turn Host Mode **OFF**, leave the Snuggies group while outside a bag, die, zone, or log out — and cleanly re-applies `3` if you step back into a sleeping bag while still hosting!
+  - Strictly checks group leader/assistant permission and ONLY clears when `GetRaidTargetIndex("player") == 3` so raid-leader markers are never overwritten or wiped.
+  - Added `"Mark Host with Purple Diamond ({rt3}) while hosting; auto-clear on leaving sleeping bag"` checkbox in Settings (`db.hostDiamondMarker`, default ON).
+
 ## 1.0.13 (2026-12-13 — Unified 3-Tier IllusoryBiasHub Minimap Consolidation & Matrix Card)
 
 - **Bundled Shared `IllusoryBiasHub.lua` (`hub.rev = 1`, byte-identical across `WOWEngine`, `Snuggies`, and `ForeverWaves`):** Loaded first in `Snuggies.toc` to govern 3-tier suite minimap consolidation cleanly on `PLAYER_LOGIN`:
