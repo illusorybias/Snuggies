@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.15 (2026-12-14 — Zero-Lag Mob & Container Loot Optimization in SleepingBagTracker)
+
+- **Eliminated Mob & Container Loot Lag (`SleepingBagTracker.lua`):**
+  - Replaced `BAG_UPDATE_DELAYED`'s full 5-bag (`80–120` slot) `ContainerHasSleepingBag` + `GetItemInfo` scan with an instant **`O(1)` `GetItemCount(211527)` fast check**: looting regular mob/container items now allocates `0` tables, scans `0` bag slots, and schedules `0` timers!
+  - Added combat deferral (`InCombatLockdown()` → single deferred flush on `PLAYER_REGEN_ENABLED`) and bumped `ScheduleSleepingBagCheck` trailing debounce to `0.5s`.
+  - Short-circuited `BAG_UPDATE_DELAYED`, `QUEST_LOG_UPDATE`, and `QUEST_WATCH_UPDATE` immediately when a character already owns Cozy Sleeping Bag (`211527`), has disabled the tracker, or is under Level 14.
+  - Restricted slot-by-slot bag/bank scans strictly to initial login/reload and explicit `BANKFRAME_OPENED` / `PLAYERBANKSLOTS_CHANGED` checks.
+- **Verified `Snuggies.lua` & `IllusoryBiasHub.lua` Clean:** Confirmed `0` `BAG_UPDATE`/`LOOT` hooks (`BAG_UPDATE_COOLDOWN` remains combat-gated + `0.5s` throttled). Synced version `1.0.15` for byte-identical `WOWEngine v1.61.13` mirror parity.
+
 ## 1.0.14 (2026-12-13 — Host Purple Diamond ({rt3}) Auto-Marker)
 
 - **Host Purple Diamond (`{rt3}`) Auto-Marker (`Snuggies.lua`):**
