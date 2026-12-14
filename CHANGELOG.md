@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.15.01 (2026-12-14 — Hotfix: Fix ERR-065 ADDON_ACTION_BLOCKED on Host Bag Placement)
+
+- **Fixed `ADDON_ACTION_BLOCKED` on Host Sleeping Bag Placement (`ERR-065` in `Snuggies.lua`):**
+  - Removed all direct Lua `SetRaidTarget()` calls from non-hardware timers/events (`ArmBagDown`, `OnSleepingBagPlaced`, `UNIT_SPELLCAST_SUCCEEDED`, `UNIT_AURA`, `GROUP_ROSTER_UPDATE`, `PLAYER_DEAD`, `PLAYER_LOGOUT`) and solo (`1/5`) execution, which triggered Blizzard's C++ `ADDON_ACTION_BLOCKED` popup on WoW: Forever (`Interface 16001`).
+  - Migrated Host Purple Diamond (`{rt3}`) marking to 100% hardware-secure native Blizzard `/tm [@player] 3` macrotext inside `SecureActionButtonTemplate` (`Host a Snuggie!`, `Invite for Snuggies`, and Snuggies Hub Host button) — strictly gated on being in a 5-man party as leader/assistant, out of combat, and not already marked `3`.
+  - Added a 1-click hardware-secure `Clear Diamond (/tm 0)` toast (`SecureActionButtonTemplate`) when stepping out of your Cozy Sleeping Bag while still wearing `{rt3}` in a party — zero direct `SetRaidTarget()` calls anywhere in the addon!
+  - Deferred parent toast `Hide()` out of synchronous `SecureActionButtonTemplate` `PostClick` callbacks (`_hostBagClick`, `_leaveAfterSay`, `_hideAfterSay`) so Blizzard's secure click frame stack unwinds cleanly before the frame hides.
+
 ## 1.0.15 (2026-12-14 — Zero-Lag Mob & Container Loot Optimization in SleepingBagTracker)
 
 - **Eliminated Mob & Container Loot Lag (`SleepingBagTracker.lua`):**
