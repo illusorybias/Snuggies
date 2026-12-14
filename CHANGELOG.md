@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.15.02 (2026-12-14 — Hotfix: Fix ERR-068 Host Purple Diamond /tm Syntax & Secure Host Buttons)
+
+- **Fixed Host Purple Diamond (`{rt3}`) Not Applying (`ERR-068` in `Snuggies.lua`):**
+  - Fixed invalid `/tm [@player] 3` / `/tm [@player] 0` macro syntax: WoW's native `/tm` parses `tonumber(msg)` directly and ignores macro conditionals like `[@player]`. Replaced with 100% native, zero-taint `/target player` + `/tm 3` + `/targetlasttarget` (or `/cleartarget` when no target, or plain `/tm 3` when already targeting self) — zero `/run`, zero `/script`, zero direct `SetRaidTarget()` Lua calls!
+  - Enabled hardware-secure Purple Diamond marking BOTH solo (`1/5`) and in a 5-man party (leader/assistant), strictly checking `GetRaidTargetIndex("player") ~= 3` in `PreClick` (out of combat) so `/tm 3` never accidentally toggles an existing Purple Diamond OFF, and `/tm 0` only runs when marked `3`.
+  - Converted Snuggies Hub **`Toggle Host`** (`SnuggiesHubHostToggleSecureBtn`) and **`Bag Down 5m`** (`SnuggiesHubBagDownSecureBtn`) to `SecureActionButtonTemplate` buttons with live out-of-combat `PreClick` macro updates, plus `PreClick` refresh on `SnuggiesToastSecureBtn` (`Host a Snuggie!`, `Invite for Snuggies`, `Clear Diamond`) and `SnuggiesHubAskSecureBtn`, backed by `RAID_TARGET_UPDATE` & `PLAYER_TARGET_CHANGED`.
+
 ## 1.0.15.01 (2026-12-14 — Hotfix: Fix ERR-065 ADDON_ACTION_BLOCKED on Host Bag Placement)
 
 - **Fixed `ADDON_ACTION_BLOCKED` on Host Sleeping Bag Placement (`ERR-065` in `Snuggies.lua`):**
