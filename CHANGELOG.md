@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.15.03 (2026-12-14 — Hotfix: Fix ERR-075 Purple Diamond Drop-Off When Done Hosting)
+
+- **Fixed Host Purple Diamond (`{rt3}`) Not Dropping Off When Done Hosting (`ERR-075` in `Snuggies.lua`):**
+  - Fixed `SyncHostDiamondMarker()`, `ToggleHostMode()`, `GROUP_ROSTER_UPDATE` (party disband), and 5-minute `ArmBagDown` expiry (`ScheduleBagExpiryCheck`) where `ClearHostDiamondMarker` previously passed `offerToast = false`, silently leaving `{rt3}` stuck on the player's head after hosting finished.
+  - Added `WithClearDiamondMacro()` to Host Wrap-Up / Farewell secure buttons (`ShowLeavePartyToast` / `ShowFarewellToast`) so 1 click sends the host wrap-up joke AND clears `{rt3}` simultaneously via native `/target player` + `/tm 0` + `/targetlasttarget` (`/cleartarget`).
+  - Added live `GetRaidTargetIndex("player") == 3` detection (no longer reliant on fragile local booleans) with a 0.35s deferred check on `ToggleHostMode(false)` (instant silent clear from secure Hub `Toggle Host` button; immediate 1-click **`Done Hosting -- Clear Purple Diamond`** secure toast if toggled OFF via `/snug host`, Quick Menu, bag exit, 5m timer expiry, or leaving party), combat deferral via `PLAYER_REGEN_ENABLED`, and automatic toast dismissal on `RAID_TARGET_UPDATE` the instant `{rt3}` clears!
+  - Maintained **100% Blizzard TOS & `ERR-065` safety**: zero direct `SetRaidTarget()` Lua calls, zero `/run`, zero `/script`, zero `SetAttribute` in combat.
+
 ## 1.0.15.02 (2026-12-14 — Hotfix: Fix ERR-068 Host Purple Diamond /tm Syntax & Secure Host Buttons)
 
 - **Fixed Host Purple Diamond (`{rt3}`) Not Applying (`ERR-068` in `Snuggies.lua`):**
