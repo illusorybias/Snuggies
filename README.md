@@ -1,9 +1,10 @@
-# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.0.15.02`
+# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.1.0`
 
 **Snuggies** is a lightweight, 100% free, Blizzard TOS-compliant World of Warcraft: Forever (`Interface 16001`) addon by **IllusoryBias** for earning your Cozy Sleeping Bag (built-in Lv14+ Quest Tracker & cross-continent fastest Boat/Zeppelin arrow), managing campfire & sleeping bag invites with Mode A zero-popup camp automation, 4,500 unique WoW: Forever jokes, and peer-synced **Horde & Alliance Snuggies Leaderboards**.
 
 ## Features
 
+- **Simple 4-Step Interactive Walkthrough Tutorial (`v1.1.0`, `FU-107`)**: Click **`? Guide`** in the Snuggies Hub header or type `/snuggies guide` (`/snuggies tutorial`) anytime for a friendly, dual-theme (`Standard WoW` + `Modern Dark`) 4-step walkthrough covering Buff Tracking, Hosting + Purple Diamond `{rt3}`, Joining & Tent Calls, and Quick Commands — with smart standalone first-open protection and zero login spam!
 - **Bundled Lv14+ Cozy Sleeping Bag Quest Tracker & Cross-Continent Boat/Zeppelin Arrow (`SleepingBagTracker.lua`)**: Don't have Item `211527` yet? Click **`Get Sleeping Bag! (Route)`** in the Snuggies Hub (or **`Get Bag Route`** on Ask toasts, or run `/sleepbag` / `/snuggies quest`) for an auto-advancing 6-step Horde & Alliance quest tracker with a live rotating directional arrow (`0` CPU when hidden), automatic fastest cross-continent Boat/Zeppelin routing (Orgrimmar/Undercity/Grom'gol Zeppelins, Ratchet/Booty Bay, Menethil/Auberdine/Theramore & Rut'theran), and optional TomTom/Map Pin auto-flip on arrival! Once you loot your Cozy Sleeping Bag, the quest tracker automatically retires and hands off seamlessly to Snuggies Host Mode.
 
 - **Campfire & Sleeping Bag Detection**: Automatically tracks your **Cozy Fire** aura, **Tent XP%**, **Cozy Sleeping Bag** `Well-Rested` buff stacks (`0–3`) and remaining duration, bag casts (`Unroll Bag` / Item `211527`), and bag ownership/cooldown.
@@ -48,6 +49,8 @@
 ## Slash Commands
 
 - `/snuggies` or `/snug` — Open Leaderboard, Stats Graph & Settings
+- `/snuggies guide` or `/snuggies tutorial` — Open the 4-Step Interactive Walkthrough Guide
+- `/snuggies host` — Toggle Host Mode ON/OFF
 - `/sleepbag` or `/snuggies quest` — Open the Lv14+ Cozy Sleeping Bag Quest Tracker & Cross-Continent Boat/Zeppelin Arrow (`pin`, `arrow`, `on`, `off`, `status`)
 - `/snuggies channel [party|general|say]` — Show or set Snuggies chat channel (or granularly: `/snuggies channel points <mode>` & `/snuggies channel shouts <mode>`)
 - `/snuggies toggle` | `on` | `off` — Toggle Host Auto-Invite Mode manually

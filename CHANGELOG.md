@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 (2026-12-15 — Simple 4-Step Interactive Walkthrough Tutorial — FU-107)
+
+- **Simple 4-Step Interactive Walkthrough Tutorial (`SnuggiesGuideFrame`, `FU-107` in `Snuggies.lua`):**
+  - Added a sleek, dual-theme (`Standard WoW` + `Modern Dark`), draggable **`SnuggiesGuideFrame`** (`500x365`, `HIGH` strata, `SetToplevel(true)`, auto-hides on death) covering:
+    - **Step 1 — Welcome to Snuggies:** Cozy Sleeping Bag + Campfire/Tent Well-Rested XP buff stacks, refresh timers, Raid Warnings, and live buff readout.
+    - **Step 2 — Hosting a Cozy Spot:** Host Mode, Purple Diamond (`{rt3}`) auto-marking & clean hardware-safe `/tm 0` clear, persistent 1/5–4/5 Host Invite toast, and live bag-ready readout.
+    - **Step 3 — Joining, Auto-Invites & Tent Calls:** 1-click joining, TOS-safe thank-you `/say` lines with Tent XP% checks, automated `/p` stack jokes, and clean Guest auto-leave.
+    - **Step 4 — Quick Commands & Tips:** `/snuggies`, `/snuggies host`, `/snuggies guide`, `/snuggies demo`, plus live **Switch Theme** toggle.
+  - Added **`? Guide`** button in the Snuggies Hub header (zero overlap with `Get Sleeping Bag!` and `X` close controls), **`/snuggies guide`** / **`/snuggies tutorial`** / **`/snuggies host`** slash commands, `Snuggies Quick Guide` in `IllusoryBiasHub` quick menu, and exposed **`Snuggies:ShowGuide(step)`** API for `WOWEngine`'s Core Tutorial Hub.
+  - Added smart first-open guard (`db.guideSeen` / `db.hideAutoGuide` + `"Don't show automatically"` checkbox): shows once on first explicit Hub open in standalone mode ONLY (zero login popup spam, zero multi-popup collision when hosted inside `WOWEngine`).
+  - Verified **`overlaps=0, overflows=0`** via automated 2D bounding-box geometry check, `lua_validator.py` `EXIT 0`, `non_ascii=0`, and `0` `issecretvalue` / TOS issues.
+
 ## 1.0.15.04 (2026-12-15 — P0 Hotfix: Fix WoW 12.0 Secret Number Value Error on GetRaidTargetIndex — ERR-088)
 
 - **Fixed `ERR-088` (`Snuggies.lua:3797: attempt to compare a secret number value` on WoW 12.0 / `Interface 16001`):**
