@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.15.04 (2026-12-15 — P0 Hotfix: Fix WoW 12.0 Secret Number Value Error on GetRaidTargetIndex — ERR-088)
+
+- **Fixed `ERR-088` (`Snuggies.lua:3797: attempt to compare a secret number value` on WoW 12.0 / `Interface 16001`):**
+  - Added `IsSecretValueSafe()` (`issecretvalue`), `SafeUnwrapNumber()`, `SafeUnwrapString()`, `SafeGetRaidTargetIndex("player")`, and `IsPlayerMarkedDiamond()` double-shielding `GetRaidTargetIndex("player")` and `ScanUnitBuffs()` aura fields inside `pcall` so Blizzard secret values can **MATHEMATICALLY NEVER** throw a comparison error.
+  - When `GetRaidTargetIndex("player")` returns a secret value, `IsPlayerMarkedDiamond()` falls back gracefully to `S._hostDiamondApplied` (kept accurately synced across secure Host ON/OFF and Bag Down clicks) so `/target player` + `/tm 3` and `/tm 0` continue working seamlessly with `0` Lua errors and `0` direct `SetRaidTarget()` calls.
+
 ## 1.0.15.03 (2026-12-14 — Hotfix: Fix ERR-075 Purple Diamond Drop-Off When Done Hosting)
 
 - **Fixed Host Purple Diamond (`{rt3}`) Not Dropping Off When Done Hosting (`ERR-075` in `Snuggies.lua`):**
