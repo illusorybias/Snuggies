@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0.01 (2026-12-20 — Hotfix: Complete Interface 16001 Secret-Number Hardening Across Cooldowns, Group Counts & Levels — ERR-101)
+
+- **Fixed `ERR-101` (WoW 12.0 / Interface 16001 `attempt to compare a secret number value` Full Hardening — `Snuggies.lua`):**
+  - Confirmed the original `Snuggies.lua:3797` `GetRaidTargetIndex` crash was already mitigated via `SafeGetRaidTargetIndex` (`ERR-088` in `v1.0.15.04`), and completed a full sweep across the remaining `16001` numeric API call sites in `Snuggies.lua`:
+  - Extended `IsSecretValueSafe()` to check BOTH native `issecretvalue()` AND `NS.Compat.IsSecret` when hosted inside `WOWEngine`.
+  - Wrapped `C_Container.GetItemCooldown` / `GetItemCooldown` (`start`, `duration`, `enable`), `C_Item.GetItemCount` / `GetItemCount`, `UnitLevel("player")`, and all `GetNumGroupMembers()` call sites with `pcall` + `SafeUnwrapNumber()` so no secret number returned by Blizzard's `12.0` engine can ever throw a comparison error.
+
 ## 1.1.0 (2026-12-15 — Simple 4-Step Interactive Walkthrough Tutorial — FU-107)
 
 - **Simple 4-Step Interactive Walkthrough Tutorial (`SnuggiesGuideFrame`, `FU-107` in `Snuggies.lua`):**
