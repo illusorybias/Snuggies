@@ -1,9 +1,10 @@
-# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.1.0.01`
+# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.1.0.02`
 
 **Snuggies** is a lightweight, 100% free, Blizzard TOS-compliant World of Warcraft: Forever (`Interface 16001`) addon by **IllusoryBias** for earning your Cozy Sleeping Bag (built-in Lv14+ Quest Tracker & cross-continent fastest Boat/Zeppelin arrow), managing campfire & sleeping bag invites with Mode A zero-popup camp automation, 4,500 unique WoW: Forever jokes, and peer-synced **Horde & Alliance Snuggies Leaderboards**.
 
 ## Features
 
+- **Combat-Safe Windows (`v1.1.0.02`, `ERR-103`)**: The Snuggies Hub and every toast open, close (`X` / `Escape`), and drag freely **in combat** — their hardware-secure buttons now live on UIParent overlays that auto-hide in combat, with plain fallback buttons underneath.
 - **Simple 4-Step Interactive Walkthrough Tutorial (`v1.1.0`, `FU-107`)**: Click **`? Guide`** in the Snuggies Hub header or type `/snuggies guide` (`/snuggies tutorial`) anytime for a friendly, dual-theme (`Standard WoW` + `Modern Dark`) 4-step walkthrough covering Buff Tracking, Hosting + Purple Diamond `{rt3}`, Joining & Tent Calls, and Quick Commands — with smart standalone first-open protection and zero login spam!
 - **Bundled Lv14+ Cozy Sleeping Bag Quest Tracker & Cross-Continent Boat/Zeppelin Arrow (`SleepingBagTracker.lua`)**: Don't have Item `211527` yet? Click **`Get Sleeping Bag! (Route)`** in the Snuggies Hub (or **`Get Bag Route`** on Ask toasts, or run `/sleepbag` / `/snuggies quest`) for an auto-advancing 6-step Horde & Alliance quest tracker with a live rotating directional arrow (`0` CPU when hidden), automatic fastest cross-continent Boat/Zeppelin routing (Orgrimmar/Undercity/Grom'gol Zeppelins, Ratchet/Booty Bay, Menethil/Auberdine/Theramore & Rut'theran), and optional TomTom/Map Pin auto-flip on arrival! Once you loot your Cozy Sleeping Bag, the quest tracker automatically retires and hands off seamlessly to Snuggies Host Mode.
 

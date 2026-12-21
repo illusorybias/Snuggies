@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0.02 (2026-12-20 — Hotfix: Close, Drag & Open Every Snuggies Window in Combat — ERR-103)
+
+- **Fixed `ERR-103` (Snuggies windows could not be closed, dragged or opened in combat):**
+  - Root cause: four `SecureActionButtonTemplate` buttons (`SnuggiesToastSecureBtn`, `SnuggiesHubHostToggleSecureBtn`, `SnuggiesHubBagDownSecureBtn`, `SnuggiesHubAskSecureBtn`) were children of `SnuggiesToastFrame` / `SnuggiesMainFrame`, which implicitly protected both windows — so `X`, `Escape`, `/snuggies`, drag and re-open were blocked by combat lockdown (same class of bug fixed for ForeverPort as `ERR-100`).
+  - Both windows now contain **zero** `Secure*` descendants. Every Toast / Hub button is a plain `UIPanelButtonTemplate` "slot"; the real hardware-secure click is received by a lazily-built, **UIParent-parented** secure overlay anchored exactly over its slot (scale-aware) only while the window is shown, not being dragged, and **out of combat**. A `[combat] hide; show` visibility state driver hides every overlay in combat with zero Lua taint, and `PLAYER_REGEN_ENABLED` cleans up if a window was closed mid-combat (no floating buttons, no stuck drivers).
+  - `SnuggiesToastFrame` and `SnuggiesMainFrame` are now registered in `UISpecialFrames` (`Escape` closes them), the toast no longer needs `InCombatLockdown` guards around any `Hide()`, and both windows can be dragged and reopened mid-fight. In combat the Hub `Ask` slot shows `Ask (Combat)` (disabled) while `Toggle Host` / `Bag Down 5m` fall back to plain Lua (no Purple Diamond macro until combat ends).
+  - **Zero behavior change out of combat:** every macro is byte-identical to `1.1.0.01` — Hub `Toggle Host` (`/target player` + `/tm 3` ON, `/tm 0` OFF), `Bag Down 5m`, `Ask` / `Host` label + line rotation, and the toast in all modes (host-bag click, ask/thank/host-invite/rested-tier rotation, clear Purple Diamond, wrap-up / farewell) incl. `(Sent #N)` feedback and the 412 / 468 px toast layouts.
+  - Added a tiny 5 Hz overlay drift monitor (active only while an overlay is live and out of combat) so a toplevel raise, scale change or tracker docking can never leave a secure overlay misaligned or buried under its slot.
+- **`SleepingBagTracker.lua` secret-value hardening:** `UnitLevel("player")` (7 call sites) now goes through `SafePlayerLevel()` (`pcall` + `issecretvalue` + `tonumber`, falling back to level 1), and map-position / facing / world-position numbers are filtered through `IsPlainNumber()` before any comparison or arithmetic (Interface 16001 / WoW 12.0 `attempt to compare a secret number value`).
+
 ## 1.1.0.01 (2026-12-20 — Hotfix: Complete Interface 16001 Secret-Number Hardening Across Cooldowns, Group Counts & Levels — ERR-101)
 
 - **Fixed `ERR-101` (WoW 12.0 / Interface 16001 `attempt to compare a secret number value` Full Hardening — `Snuggies.lua`):**
