@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2 (2026-12-28 — Automatic Prompt Suppression at Level 60 Max Level)
+
+- **Automatic Level 60 Prompt Suppression (`S:IsMaxLevelSuppressed()` & `S:UpdateMaxLevelState()` in `Snuggies.lua`):**
+  1. **Zero Automatic Prompts at Level 60 (Default ON, Seamless `v1.1.1` Upgrade):** Once your character reaches **Level 60** (`MAX_PLAYER_LEVEL = 60` in WoW: Forever `1.60.1` / `Interface 16001`), Snuggies automatically suppresses **100%** of automatic prompts, campfire/tent proximity toasts, Cozy Sleeping Bag reminders, expiring-buff Raid Warnings & sound cues (`PlaySound`), stack `1/3..3/3` & refresh banter chat reminders, party join/leave thank-you & clear-diamond popups, PvP mismatch nags, bag-cast auto-hosting, `/s` / `/y` / whisper auto-invites, and passive `SleepingBagTracker` popups. `db.settings.suppressAtMaxLevel` defaults to `true` when `nil`, so existing Level 60 characters upgrading from `v1.1.1` are immediately silent with zero `/snuggies reset` needed.
+  2. **Live `PLAYER_LEVEL_UP` (`59 -> 60`) Frame-Timing & Combat-Safe Dismissal:** Tracks `S.playerMaxSeenLevel = math.max(newLevel, UnitLevel("player"))` on `PLAYER_LEVEL_UP` so even when Classic's `UnitLevel("player")` still returns `59` on the exact ding frame while `newLevel == 60` (both out of combat and mid-combat on a mob kill), Snuggies immediately cancels active camp/nudge/expiry timers and hides/disarms any open toast, pill, banner, or secure overlay with zero `ADDON_ACTION_BLOCKED` taint.
+  3. **Manual `/snuggies` Hub Preserved + Opt-Out Checkbox in Settings (`FU-126` & `ERR-107` Intact for Lv 1-59):** Typing `/snuggies` (or clicking the minimap/compartment button) at Level 60 still opens Leaderboards, Stats Graphs, and Settings cleanly (`OFF (Level 60 Max)` status, zero auto-guide/buff nags), with a **`"Disable All Prompts at Level 60 (Max Level)"`** checkbox (checked `ON` by default, or `/snuggies lv60`) in case a Level 60 host ever wants to opt back in for low-level friends. Characters Levels `1-59` retain `100%` of `FU-126` (8-Capital-City auto-shutoff) and `ERR-107` (world inns behavior).
+
 ## 1.1.1 (2026-12-26 — Automatic Capital City Shutoff Across All 8 Horde & Alliance Capitals — FU-126)
 
 - **Automatic Capital City Shutoff (`S:IsInCapitalCity()` & `S:UpdateCapitalCityState()`, `FU-126` in `Snuggies.lua`):**

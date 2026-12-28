@@ -1,9 +1,10 @@
-# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.1.1`
+# Snuggies — WoW: Forever (`1.60.1` / `Interface 16001`) — `v1.1.2`
 
 **Snuggies** is a lightweight, 100% free, Blizzard TOS-compliant World of Warcraft: Forever (`Interface 16001`) addon by **IllusoryBias** for earning your Cozy Sleeping Bag (built-in Lv14+ Quest Tracker & cross-continent fastest Boat/Zeppelin arrow), managing campfire & sleeping bag invites with Mode A zero-popup camp automation, 4,500 unique WoW: Forever jokes, and peer-synced **Horde & Alliance Snuggies Leaderboards**.
 
 ## Features
 
+- **Automatic Level 60 Prompt Suppression (`v1.1.2`)**: Once you hit **Level 60** (`MAX_PLAYER_LEVEL = 60`), Snuggies automatically suppresses **100%** of automatic campfire/sleeping-bag toasts, expiring-buff Raid Warnings & sound cues, stack/banter chat reminders, bag-cast triggers, `/s` / `/y` / whisper auto-invites, and passive quest-tracker popups (including instant live `59 → 60` `PLAYER_LEVEL_UP` dismissal even mid-combat, and automatic migration for existing `v1.1.1` SavedVariables). Manual `/snuggies` Leaderboard/Stats/Settings access stays 100% available (`OFF (Level 60 Max)`), with a **`"Disable All Prompts at Level 60 (Max Level)"`** checkbox (`ON` by default, or `/snuggies lv60`) in Settings!
 - **Automatic Capital City Shutoff (`v1.1.1`, `FU-126`)**: Automatically turns Snuggies **OFF** inside all 8 Horde & Alliance Capital Cities (**Orgrimmar** incl. Cleft of Shadow, **Thunder Bluff**, **Undercity**, **Silvermoon City**, **Stormwind City**, **Ironforge**, **Darnassus**, and **The Exodar**) via `uiMapID` parent-map traversal + exact zone-name matching — hiding/disarming toasts & secure overlays (100% combat-safe), suppressing city chat auto-invites, aura scans & broadcasts, preserving your saved outdoor Host preference, displaying **`OFF (Capital City)`** when viewing `/snuggies` in town, and keeping WoW: Forever dungeons (**City of Dalaran**, **The Drowned City**) and non-capital rested world inns (**Crossroads**, **Goldshire**, **Booty Bay**, **Gadgetzan**, **Razor Hill**, **Brill**) **100% ON**!
 - **Rock-Solid `/s` Commands & Combat-Safe Windows (`v1.1.0.03`, `ERR-103` / `ERR-107`)**: The Snuggies Hub and every toast open, close (`X` / `Escape`), and drag freely **in combat** while keeping `UIParent` hardware-secure `/s` overlays synchronously elevated above `SetToplevel` window clicks, synced with both `ActionButtonUseKeyDown = 0` & `1`, capped strictly `<= 255` bytes with `/tm` Purple Diamond macros, protected from `IsResting()` dismissal in world inns, and paired with smart polite `/s` auto-invite matching (`"inv for snuggies pls ty"`).
 - **Simple 4-Step Interactive Walkthrough Tutorial (`v1.1.0`, `FU-107`)**: Click **`? Guide`** in the Snuggies Hub header or type `/snuggies guide` (`/snuggies tutorial`) anytime for a friendly, dual-theme (`Standard WoW` + `Modern Dark`) 4-step walkthrough covering Buff Tracking, Hosting + Purple Diamond `{rt3}`, Joining & Tent Calls, and Quick Commands — with smart standalone first-open protection and zero login spam!
@@ -59,6 +60,7 @@
 - `/snuggies autoleave` — Toggle Mode A Guest Auto-Leave when Well-Rested (default ON; Hosts never auto-leave)
 - `/snuggies automode` — Toggle Auto Host/Ask switching from Cozy Sleeping Bag (`211527`) cooldown
 - `/snuggies raidwarn` — Toggle native Raid Warning alerts (`60m/45m/30m`, Host nudges & stand cues)
+- `/snuggies lv60` (or `/snuggies maxlevel`) — Toggle `"Disable All Prompts at Level 60 (Max Level)"` (default ON)
 - `/snuggies ask` or `/snuggies say` (`/snug s`) — Open 1-click Secure `/s` Ask (or Host Invite when hosting) toast outdoors, or say directly inside instances
 - `/snuggies down` — Arm 5-minute Sleeping Bag Host Mode
 - `/snuggies joke [1|2|3|ask|thanks|leave|hostleave|hostinvite]` — Inspect counts or preview any of the 4,500 joke lines

@@ -548,7 +548,7 @@ def run_all_tests() -> int:
     flush_timers = lua.globals().__flushTimers
     slash = lua.eval("function(msg) SlashCmdList['SNUGGIES'](msg) end")
 
-    ac.check(S.VERSION == "1.1.1", f"Expected S.VERSION == '1.1.1', got {S.VERSION}")
+    ac.check(S.VERSION == "1.1.2", f"Expected S.VERSION == '1.1.2', got {S.VERSION}")
     fire_event("PLAYER_LOGIN")
     fire_event("PLAYER_ENTERING_WORLD")
 
